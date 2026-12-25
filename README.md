@@ -37,10 +37,12 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 
 ## Build a feature
 
-```text
-main <------------ spec PR (draft) <------------ code PR
-                   requirements, design, tasks   code, tests
-                   change the plan here          AI compares code with spec
+```mermaid
+flowchart LR
+  code["<b>Code PR</b><br>code, tests<br>AI compares code with spec"]
+  spec["<b>Spec PR (draft)</b><br>requirements, design, tasks<br>change the plan here"]
+  main["<b>main</b>"]
+  code -- "you merge first" --> spec -- "you merge last" --> main
 ```
 
 | Step | You | The AI |

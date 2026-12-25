@@ -22,7 +22,7 @@ The order is: **spec, then rules, then existing code.**
 ## Rules
 
 - To add a rule, add a line to the right file in `.specs/rules/`, or add a file. Word it so that a reader of the diff can tell whether it was broken.
-- If a regex can find it, add `<!-- forbid: REGEX -->` to the end of that file, or `<!-- forbid(*.md): REGEX -->` for one kind of file. The `SDD` check picks it up; the workflow needs no change.
+- If a regex can find it, add `<!-- forbid: REGEX -->` to the end of that file, or `<!-- forbid(*.md): REGEX -->` for one kind of file. The `sdd` check picks it up; the workflow needs no change.
 - If it takes judgment, leave it to the AI review and the human reviewer.
 - With a good reason to break a rule, change the rule in the same PR and say so in the PR description. Do not work around it.
 
@@ -40,7 +40,7 @@ The user only has to describe the idea. The AI does the rest:
 
    ```sh
    gh api -X PATCH 'repos/{owner}/{repo}' \
-     -F allow_merge_commit=false -F allow_rebase_merge=false -F allow_squash_merge=true \
+     -F allow_merge_commit=false -F allow_rebase_merge=false \
      -F delete_branch_on_merge=true \
      -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
    gh api -X POST 'repos/{owner}/{repo}/rulesets' --input .github/ruleset-main.json
@@ -84,7 +84,7 @@ To change an existing feature, edit its spec in the same phases; do not add a fo
 - Title: `feat(server): ...`, `fix(web): ...`, `docs: ...`
 - Description, as in the template: 1 to 3 sentences on what changes and why, then `Spec`, `Closes`, Changes, How to test and Not done. Delete unused lines. Not done lists what is missing or untested, so that the reviewer does not have to find out.
 - A `feat` PR needs a `Spec:` line with a link, like `Spec: [.specs/reminder](https://github.com/<owner>/<repo>/tree/feat/reminder/.specs/reminder)`, or `Spec: none, [reason]`. When you finish, point the link at the last commit instead of the branch, because the branch is deleted after the merge.
-- Keep the job ids `SDD` and `Check` in the workflows. The ruleset for `main` waits for checks with exactly these names, so a renamed job blocks every merge.
+- Keep the job ids `sdd` and `check` in the workflows. The ruleset for `main` waits for checks with exactly these names, so a renamed job blocks every merge.
 - PRs into `main` are squash merged, so the title and description become the commit. Update them before the merge.
 
 ## Commands

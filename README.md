@@ -103,7 +103,7 @@ A `reminders` table with `noteId` and `dueAt`. The page checks for due reminders
 
 Tell the AI: "Add a rule: ...". It goes into `.specs/rules/` and is checked in one of two ways:
 
-- **A regex can find it**, like "no emoji": a `<!-- forbid: REGEX -->` line in the rule file. The `SDD` check fails on the exact line, for free.
+- **A regex can find it**, like "no emoji": a `<!-- forbid: REGEX -->` line in the rule file. The `sdd` check fails on the exact line, for free.
 - **It takes judgment**, like "logic is pure functions": the AI review reads the diff.
 
 Delete the rules that do not fit your project.
@@ -112,9 +112,9 @@ Delete the rules that do not fit your project.
 
 | Check | What it looks at | Blocks a merge into `main` |
 | --- | --- | --- |
-| `SDD` | PR title and description, no code before `tasks.md`, no open box when the PR is ready, Markdown format, regex rules | Yes |
-| `Check` | Lint and tests. Fails if there is code but these were not added | Yes |
-| `AI review` | Whether design matches requirements, tasks match design, code matches tasks and acceptance criteria, and all of it the rules | No. AI can be wrong, so you decide |
+| `sdd` | PR title and description, no code before `tasks.md`, no open box when the PR is ready, Markdown format, regex rules | Yes |
+| `check` | Lint and tests. Fails if there is code but these were not added | Yes |
+| `review` | Whether design matches requirements, tasks match design, code matches tasks and acceptance criteria, and all of it the rules | No. AI can be wrong, so you decide |
 
 GitHub protects `main` in public repos, or in private repos on a paid plan. In a free private repo the checks still run, but they do not block the merge button.
 

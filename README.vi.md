@@ -36,7 +36,7 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
 ## Add a rule
 
-Nói với AI: "Thêm nguyên tắc: ...". Luật nằm trong `.specs/rules/`. Luật tìm được bằng regex thì check `SDD` tự bắt; luật cần hiểu ngữ cảnh thì `AI review` xét. Luật nào không hợp với dự án thì xóa.
+Nói với AI: "Thêm nguyên tắc: ...". Luật nằm trong `.specs/rules/`. Luật tìm được bằng regex thì check `sdd` tự bắt; luật cần hiểu ngữ cảnh thì check `review` xét. Luật nào không hợp với dự án thì xóa.
 
 ## Turn on AI review
 

@@ -1,4 +1,4 @@
-name: CI
+name: ci
 
 on:
   pull_request:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  Check:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

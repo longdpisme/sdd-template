@@ -107,7 +107,7 @@ Delete the rules that do not fit your project.
 
 | Check | What it looks at | Blocks a merge into `main` |
 | --- | --- | --- |
-| `SDD` | PR description, complete specs, links, Markdown format, regex rules | Yes |
+| `SDD` | PR description, order of the two PRs, complete specs, links, Markdown format, regex rules | Yes |
 | `Check` | Lint and tests. Fails if there is code but these were not added | Yes |
 | `AI review` | Whether the code matches the spec and the rules | No. AI can be wrong, so you decide |
 

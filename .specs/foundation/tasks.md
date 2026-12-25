@@ -1,5 +1,5 @@
-# [Project]: tasks
+# Tasks
 
-- [ ] Dựng khung app nhỏ nhất chạy được.
-- [ ] Thay bước tạm trong `.github/workflows/ci.yml` bằng lint, type check, test và build. Giữ tên job `check`.
-- [ ] Điền mục Commands trong `AGENTS.md`.
+- [ ] Build the smallest app skeleton that runs.
+- [ ] Replace the placeholder step in `.github/workflows/ci.yml` with lint, type check, tests and build. Keep the job name `Check`.
+- [ ] Fill in the Commands section of `AGENTS.md`.

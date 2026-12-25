@@ -13,20 +13,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # ruleset gọi tên này, đừng đổi
   check:
+    # ruleset needs this name, keep it
+    name: Check
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out the code
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
-      # tạm. PR code đầu tiên thay bằng lint, type check, test, build
+      # placeholder. first code PR swaps in lint, type check, tests, build
       - name: Code needs checks
         run: |
           code=$(git ls-files | grep -vE '^(\.git|\.specs/|docs/|[^/]+\.md$|LICENSE$|\.markdownlint)' || true)
           if [ -n "$code" ]; then
-            echo '::error::Đã có code: thay bước này trong ci.yml bằng lint, type check, test và build.'
+            echo '::error::There is code now: replace this step in ci.yml with lint, type check, tests and build.'
             echo "$code"
             exit 1
           fi

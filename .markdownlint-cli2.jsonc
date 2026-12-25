@@ -1,12 +1,12 @@
 {
   "gitignore": true,
   "globs": ["**/*.md"],
-  // CLAUDE.md chỉ có dòng import. Mẫu PR và issue không phải văn bản.
+  // CLAUDE.md is one import line; PR and issue templates are forms
   "ignores": ["CLAUDE.md", ".github/**"],
   "config": {
-    // tiếng Việt dài, để editor tự xuống dòng
+    // long lines fine, editor wraps
     "MD013": false,
-    // mẫu có comment ở dòng đầu
+    // template starts with a comment
     "MD041": false
   }
 }

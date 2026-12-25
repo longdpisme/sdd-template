@@ -1,11 +1,11 @@
 # Security rules
 
-- Không ghi khóa, token, mật khẩu vào repo hoặc log.
-- Không ghi nội dung riêng tư của người dùng vào log.
-- Dữ liệu từ bên ngoài phải được kiểm tra trước khi dùng.
-- Thêm thư viện mới thì ghi lý do ở `Why` của PR.
+- No keys, tokens or passwords in the repo or in logs.
+- No private user content in logs.
+- Validate data from outside before using it.
+- A new dependency needs a reason in the `Why` of the PR.
 
-Lỡ commit khóa thì thu hồi khóa đó ngay; xóa khỏi file là chưa đủ, vì git còn giữ.
+Committed a key by mistake? Revoke it right away. Deleting the line is not enough, because git keeps it.
 
 <!-- forbid: -----BEGIN [A-Z ]*PRIVATE KEY----- -->
 <!-- forbid: \b(sk-ant-[\w-]{20,}|gh[pousr]_\w{36}|github_pat_\w{40,}|AKIA[0-9A-Z]{16})\b -->

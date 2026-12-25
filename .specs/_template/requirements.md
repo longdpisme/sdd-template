@@ -1,17 +1,17 @@
-<!-- Chép cả thư mục thành .specs/<feat>/. Viết ngắn. Đọc vài phút là duyệt được. -->
+<!-- Copy this folder to .specs/<feat>/. Keep it short: a few minutes to review. -->
 
-# [Feature]: requirements
+# Requirements
 
-## Requirements
+## In scope
 
-- [Người dùng làm được gì, giới hạn nào.]
+- [What the user can do, and the limits.]
 
 ## Out of scope
 
-- [Thứ cố ý không làm.]
+- [What is left out on purpose.]
 
 ## Acceptance criteria
 
-<!-- Mỗi dòng một test. Có test qua thì PR code đánh dấu [x]. -->
+<!-- One test per line. The code PR ticks a line once its test passes. -->
 
-- [ ] [Khi ... thì ...]
+- [ ] [When ..., then ...]

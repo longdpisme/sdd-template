@@ -1,9 +1,9 @@
 # Testing rules
 
-- Mỗi tiêu chí hoàn thành có ít nhất một test.
-- Sửa lỗi thì thêm test bắt được lỗi đó.
-- Test kiểm tra hành vi người dùng thấy, không kiểm tra chi tiết bên trong.
-- Không sửa, bỏ qua hoặc xóa test chỉ để cho qua. Yêu cầu đổi thì sửa spec trước.
-- Test không phụ thuộc giờ thật, mạng thật hoặc thứ tự chạy.
+- Every acceptance criterion has at least one test.
+- A bug fix comes with a test that catches the bug.
+- Tests check what the user sees, not internals.
+- Never edit, skip or delete a test just to get green. If the requirement changed, change the spec first.
+- Tests do not depend on the real clock, the real network or the order they run in.
 
 <!-- forbid(*.[jt]s*): \b(describe|it|test)\.only\( -->

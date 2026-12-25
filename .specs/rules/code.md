@@ -1,12 +1,11 @@
 # Code rules
 
-- Tên biến, hàm, file viết tiếng Anh.
-- Comment viết tiếng Việt, ngắn kiểu caveman: bỏ từ đệm, chỉ ghi lý do hoặc bẫy. Code tự nói được thì không comment.
-  - Nên: `// proxy cắt sau 60s, ping mỗi 30s`
-  - Không nên: `// Đoạn code này có nhiệm vụ gửi một tin nhắn ping để giữ kết nối`
-- Trạng thái là union có `kind` và xử lý đủ nhánh, không dùng nhiều cờ rời.
-- Logic là hàm thuần. Class chỉ để giữ tài nguyên như kết nối, timer.
-- Interface chỉ khi có hai cài đặt.
-- Không để lại code chết, code bị comment, hoặc dấu xung đột git.
+- Comments are terse, caveman style: drop filler, keep the reason or the trap. No comment when the code already says it.
+  - Do: `// proxy drops idle at 60s, ping every 30s`
+  - Don't: `// This code is responsible for sending a ping message to keep the connection alive`
+- State is a union with a `kind`, and every branch is handled. No piles of separate flags.
+- Logic is pure functions. A class only holds a resource, such as a connection or a timer.
+- An interface needs two implementations.
+- No dead code, commented-out code or merge conflict markers.
 
 <!-- forbid: ^(<{7}|>{7}) -->

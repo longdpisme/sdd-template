@@ -1,26 +1,26 @@
-# [Project]: requirements
+# Requirements
 
-[Dự án là gì, cho ai, giải quyết việc gì. Một hai câu.]
+[What the project is, who it is for, and the problem it solves. One or two sentences.]
 
-## Requirements
+## In scope
 
-<!-- Phạm vi v1. Chi tiết nằm ở .specs/<feat>/. -->
+<!-- Version 1 only. Details live in .specs/<feat>/. -->
 
-- [Tính năng phải có.]
+- [A feature that version 1 must have.]
 
 ## Out of scope
 
-- [Thứ cố ý chưa làm ở v1.]
+- [What version 1 leaves out on purpose.]
 
 ## Constraints
 
-- [Ví dụ: chạy miễn phí, không lưu dữ liệu cá nhân.]
+- [For example: free to run, stores no personal data.]
 
 ## Acceptance criteria
 
-- [ ] Clone về, chạy được app bằng các lệnh trong mục Commands của `AGENTS.md`.
-- [ ] Check `check` trên GitHub chạy lint, type check, test và build.
+- [ ] A fresh clone runs with the commands listed in `AGENTS.md`.
+- [ ] The `Check` job on GitHub runs lint, type check, tests and build.
 
 ## Open questions
 
-- [Câu hỏi còn mở, đang giả định thế nào.]
+- [What is undecided, and what is assumed for now.]

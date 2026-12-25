@@ -19,7 +19,7 @@
 ## Acceptance criteria
 
 - [ ] A fresh clone runs with the commands listed in `AGENTS.md`.
-- [ ] The `check` job on GitHub runs lint, type check, tests and build.
+- [ ] GitHub runs lint, type check, tests and build on every PR.
 
 ## Open questions
 

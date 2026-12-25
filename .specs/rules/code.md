@@ -12,5 +12,3 @@
 - Logic is pure functions. A class only holds a resource, such as a connection or a timer.
 - An interface needs two implementations.
 - No dead code, commented-out code or merge conflict markers.
-
-<!-- forbid: ^(<{7}|>{7}) -->

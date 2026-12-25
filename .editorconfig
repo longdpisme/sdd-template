@@ -1,4 +1,3 @@
-# Linux kernel style: tabs, 8 wide. Too far right = nested too deep
 root = true
 
 [*]
@@ -9,12 +8,10 @@ trim_trailing_whitespace = true
 indent_style = tab
 indent_size = 8
 
-# tabs break YAML; npm writes JSON with 2 spaces
 [*.{yml,yaml,md,json,jsonc}]
 indent_style = space
 indent_size = 2
 
-# same exception as the kernel: PEP 8 and rustfmt want 4 spaces
 [*.{py,rs}]
 indent_style = space
 indent_size = 4

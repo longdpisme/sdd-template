@@ -4,7 +4,6 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
 
-# read only. findings are annotations, AI needs no write access
 permissions:
   contents: read
   pull-requests: read
@@ -15,10 +14,7 @@ concurrency:
 
 jobs:
   ai-review:
-    # not in the ruleset: AI can be wrong, person decides
     name: AI review
-    # spec PR is a draft: no code to compare yet
-    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -58,15 +54,16 @@ jobs:
 
             1. Read AGENTS.md, every file in .specs/rules/, .specs/foundation/, and the
                specs named on the "Spec:" line of pr.txt or changed by pr.diff.
-            2. Compare the code with the spec. For a feature, go through every line of In
-               scope, Acceptance criteria and Approach. Report when:
-               - the code does something other than the spec says;
-               - a box is ticked [x] without matching code or a matching test;
-               - the user can see behavior that the spec does not mention.
+            2. A feature grows in one PR: requirements, design, tasks, code. A later file
+               that is missing means that phase has not started, not a finding. Compare
+               each step with the one before it, and report when:
+               - design.md misses or contradicts a line of requirements.md;
+               - tasks.md misses a part of design.md, or adds work it does not mention;
+               - once there is code: it does something other than the tasks, the design or
+                 the acceptance criteria say, a box is ticked [x] without matching code or
+                 a matching test, or the user can see behavior the spec does not mention.
                An open box is work to do, not a finding.
             3. Report new lines in pr.diff that break a rule in .specs/rules/.
-            4. If the PR holds only specs, report where requirements, design and tasks
-               contradict each other.
 
             Read the surrounding code before you conclude. Do not report style
             preferences, possible improvements, old code, or anything you are unsure
@@ -91,7 +88,6 @@ jobs:
             echo '::error::AI review returned no result.'
             exit 1
           fi
-          # escape, or AI text could run as a workflow command
           jq -r '
             def data: tostring | gsub("%"; "%25") | gsub("\r"; "%0D") | gsub("\n"; "%0A");
             def prop: data | gsub(":"; "%3A") | gsub(","; "%2C");

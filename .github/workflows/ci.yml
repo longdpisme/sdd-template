@@ -14,7 +14,6 @@ concurrency:
 
 jobs:
   check:
-    # ruleset needs this name, keep it
     name: Check
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -23,7 +22,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-      # placeholder. first code PR swaps in lint, type check, tests, build
       - name: Code needs checks
         run: |
           code=$(git ls-files | grep -vE '^(\.git|\.specs/|docs/|[^/]+\.md$|LICENSE$|\.markdownlint|\.editorconfig$)' || true)

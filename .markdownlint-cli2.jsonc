@@ -1,10 +1,8 @@
 {
   "gitignore": true,
   "globs": ["**/*.md"],
-  // CLAUDE.md is one import line; PR and issue templates are forms
   "ignores": ["CLAUDE.md", ".github/**"],
   "config": {
-    // long lines fine, editor wraps
     "MD013": false
   }
 }

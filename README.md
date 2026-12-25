@@ -29,33 +29,36 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 
    > Read `AGENTS.md` and start the project. The idea: ...
 
-   The AI asks a few questions, applies the GitHub settings, and opens a spec PR with the foundation and the first feature.
+   The AI asks a few questions, applies the GitHub settings, and opens a draft PR for the foundation and the first feature.
 
-3. **Read the spec.** Comment on what you want changed. When it is right, say "spec approved, build it".
+3. **Approve one phase at a time.** Comment on what you want changed. When it is right, say "ok requirements", then "ok design", then "ok tasks".
 
-4. **Merge two PRs.** The code PR into the spec PR, then the spec PR into `main`. Now `main` has a first version that runs.
+4. **Merge the PR** when the code is done and the checks are green. Now `main` has a first version that runs.
 
 ## Build a feature
 
 ```mermaid
 flowchart LR
-  code["<b>Code PR</b><br>code, tests<br>AI compares code with spec"]
-  spec["<b>Spec PR (draft)</b><br>requirements, design, tasks<br>change the plan here"]
-  main["<b>main</b>"]
-  code -- "you merge first" --> spec -- "you merge last" --> main
+  subgraph pr["One draft PR, feat/reminder"]
+    direction LR
+    r["requirements.md"] -- "ok requirements" --> d["design.md"] -- "ok design" --> t["tasks.md"] -- "ok tasks" --> c["code, tests"]
+  end
+  c -- "you merge" --> main["main"]
 ```
 
 | Step | You | The AI |
 | --- | --- | --- |
-| 1 | "I want ... Write the spec.", then answer the questions | Asks what is missing, then opens the spec PR as a draft |
-| 2 | Comment, or "spec approved, build it" | Revises the spec, then opens the code PR on top of it |
-| 3 | Comment on the spec PR if the design turns out wrong | Fixes the spec first, then the code |
-| 4 | Merge the code PR into the spec PR | Marks the spec PR ready; the AI review checks the whole result |
-| 5 | Merge the spec PR into `main` | |
+| 1 | "I want ...", then answer the questions | Asks what is missing, then opens a draft PR with `requirements.md` |
+| 2 | Comment, or "ok requirements" | Revises it, then adds `design.md` |
+| 3 | Comment, or "ok design" | Revises it, then adds `tasks.md` |
+| 4 | Comment, or "ok tasks" | Revises it, then writes the code and tests |
+| 5 | Mark the PR ready and merge it | |
 
-`main` gets spec and code in one commit, so it never holds a spec that was not built. If you drop the idea, close the spec PR and `main` stays as it was.
+Change your mind at any point: the AI fixes that file first, then every file after it, then the code.
 
-Bugs and small work take one PR into `main` and no spec.
+`main` gets spec and code in one commit, so it never holds a spec that was not built. If you drop the idea, close the PR and `main` stays as it was.
+
+Bugs and small work take one PR and no spec.
 
 ## Example spec
 
@@ -109,9 +112,9 @@ Delete the rules that do not fit your project.
 
 | Check | What it looks at | Blocks a merge into `main` |
 | --- | --- | --- |
-| `SDD` | PR description, order of the two PRs, complete specs, links, Markdown format, regex rules | Yes |
+| `SDD` | PR description, phases in order, no code before `tasks.md`, no open box when the PR is ready, links, Markdown format, regex rules | Yes |
 | `Check` | Lint and tests. Fails if there is code but these were not added | Yes |
-| `AI review` | Whether the code matches the spec and the rules | No. AI can be wrong, so you decide |
+| `AI review` | Whether design matches requirements, tasks match design, code matches tasks and acceptance criteria, and all of it the rules | No. AI can be wrong, so you decide |
 
 GitHub protects `main` in public repos, or in private repos on a paid plan. In a free private repo the checks still run, but they do not block the merge button.
 
@@ -122,12 +125,13 @@ Without a secret, the AI review skips itself and stays green. To turn it on, add
 - `CLAUDE_CODE_OAUTH_TOKEN`: uses your Claude plan. Run `claude setup-token` on your computer to get it. Each review counts toward the limits of your plan.
 - `ANTHROPIC_API_KEY`: a key from the [Claude Console](https://platform.claude.com), billed by use.
 
-It runs after every push to a code PR, and when a spec PR leaves draft. Large PRs and frequent pushes cost more. In private repos it also uses your GitHub Actions minutes. To turn it off, delete the secret.
+It runs after every push to a PR, drafts included, so that each phase gets a review. Large PRs and frequent pushes cost more. In private repos it also uses your GitHub Actions minutes. To turn it off, delete the secret.
 
 ## Why it works this way
 
 - **Specs live in git.** Each AI session starts without a memory of the last one, and fixing a plan is cheaper than fixing code.
-- **The code PR targets the spec PR.** You can compare and correct both in one place before `main` changes.
+- **Spec and code share one PR.** You can compare and correct both in one place before `main` changes.
+- **One approval per phase.** A wrong requirement costs one edited line, not a rewrite of the design and the code.
 - **Reasons live in `design.md`.** They stay next to the design they explain, and `git log` keeps the old ones.
 - **No framework.** A few Markdown files and GitHub Actions are enough.
 

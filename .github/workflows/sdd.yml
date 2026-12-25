@@ -2,8 +2,7 @@ name: SDD
 
 on:
   pull_request:
-    # edited: title or body changed, check again
-    types: [opened, edited, reopened, synchronize, ready_for_review]
+    types: [opened, edited, reopened, synchronize, ready_for_review, converted_to_draft]
 
 permissions:
   contents: read
@@ -14,23 +13,21 @@ concurrency:
 
 jobs:
   sdd:
-    # ruleset needs this name, keep it
     name: SDD
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       TITLE: ${{ github.event.pull_request.title }}
       BODY: ${{ github.event.pull_request.body }}
-      HEAD: ${{ github.head_ref }}
-      BASE: ${{ github.base_ref }}
-      MAIN: ${{ github.event.repository.default_branch }}
+      DRAFT: ${{ github.event.pull_request.draft }}
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 2
 
-      - name: PR title, description and order
+      - name: PR title and description
         run: |
           failed=0
           fail() { echo "::error::$1"; failed=1; }
@@ -38,40 +35,44 @@ jobs:
 
           grep -qE '^(feat|fix|docs|refactor|perf|test|build|ci|chore)(\([a-z0-9-]+\))?!?: .' <<< "$TITLE" ||
             fail 'The title must look like "feat(web): ..." or "docs: ..."'
-          [ -n "$(field Why)" ] || fail 'The description needs a "Why:" line with the reason for this change'
+          intro=$(tr -d '\r' <<< "$BODY" | sed -E 's/<!--.*-->//g; /^## /,$d; /^(Spec|Closes)\b/d' | grep '[[:alpha:]]' || true)
+          [ -n "$intro" ] || fail 'The description must start with 1 to 3 sentences on what changes and why, before the first "## " header'
 
           if [[ "$TITLE" == feat* ]]; then
             spec=$(field Spec)
-            paths=$(grep -oE '\.specs/[a-z0-9-]+' <<< "$spec" || true)
+            paths=$(grep -oE '\.specs/[a-z0-9-]+' <<< "$spec" | sort -u || true)
             if [ -z "$paths" ] && [[ "$spec" != "none, "* ]]; then
-              fail 'A feat PR needs "Spec: .specs/<feat>" or "Spec: none, [reason]"'
+              fail 'A feat PR needs "Spec: [.specs/<feat>](link)" or "Spec: none, [reason]"'
             fi
             for path in $paths; do
               [ -d "$path" ] || fail "$path does not exist"
             done
-
-            # order: code PR -> spec/<feat> -> main
-            branches=${paths//.specs\//spec/}
-            if [ -n "$paths" ] && [ "$BASE" = "$MAIN" ]; then
-              grep -qxF -e "$HEAD" <<< "$branches" ||
-                fail "Only a spec PR goes into $MAIN, from the branch ${branches//$'\n'/ or }. Point a code PR at that branch instead"
-            elif [ -n "$paths" ]; then
-              grep -qxF -e "$BASE" <<< "$branches" ||
-                fail "A code PR goes into ${branches//$'\n'/ or }, not into $BASE"
-            fi
           fi
           exit "$failed"
 
-      # main only: open box in spec = not done
-      - name: Feature is complete
-        if: ${{ !cancelled() && !github.event.pull_request.draft && github.base_ref == github.event.repository.default_branch && startsWith(github.event.pull_request.title, 'feat') }}
+      - name: No code before tasks
+        if: ${{ !cancelled() && startsWith(github.event.pull_request.title, 'feat') }}
         run: |
           failed=0
-          for path in $(tr -d '\r' <<< "$BODY" | sed -n 's/^Spec://p' | grep -oE '\.specs/[a-z0-9-]+' || true); do
+          code=$(git diff --name-only HEAD^1 HEAD | grep -vE '^(\.specs/|\.github/|docs/|\.[^/]+$|LICENSE$)|\.md$' || true)
+          [ -n "$code" ] || exit 0
+          for path in $(tr -d '\r' <<< "$BODY" | sed -n 's/^Spec://p' | grep -oE '\.specs/[a-z0-9-]+' | sort -u || true); do
+            if [ ! -f "$path/tasks.md" ]; then
+              echo "::error::There is code but no $path/tasks.md. Finish requirements, design and tasks first."
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+      - name: Feature is complete
+        if: ${{ !cancelled() && !github.event.pull_request.draft && startsWith(github.event.pull_request.title, 'feat') }}
+        run: |
+          failed=0
+          for path in $(tr -d '\r' <<< "$BODY" | sed -n 's/^Spec://p' | grep -oE '\.specs/[a-z0-9-]+' | sort -u || true); do
             for file in "$path/requirements.md" "$path/tasks.md"; do
               [ -f "$file" ] || continue
               while IFS=: read -r line _; do
-                echo "::error file=$file,line=$line::$file:$line is not done. Keep this PR a draft until the code is merged into it."
+                echo "::error file=$file,line=$line::$file:$line is not done. Keep this PR a draft until every box is ticked."
                 failed=1
               done < <(grep -nE '^ *- \[ \]' "$file" || true)
             done
@@ -83,7 +84,6 @@ jobs:
         run: |
           failed=0
           fail() { echo "::error file=$1::$1: $2"; failed=1; }
-          # need FILE HEADER...
           need() {
             local file=$1 heading
             shift
@@ -97,10 +97,14 @@ jobs:
           for spec in .specs/*/; do
             [ "$spec" != .specs/rules/ ] || continue
             need "${spec}requirements.md" 'In scope' 'Acceptance criteria'
-            need "${spec}design.md" 'Approach' 'Decisions'
-            need "${spec}tasks.md"
             checklist "${spec}requirements.md"
-            checklist "${spec}tasks.md"
+            if [ "$DRAFT" != true ] || [ -f "${spec}design.md" ] || [ -f "${spec}tasks.md" ]; then
+              need "${spec}design.md" 'Approach' 'Decisions'
+            fi
+            if [ "$DRAFT" != true ] || [ -f "${spec}tasks.md" ]; then
+              need "${spec}tasks.md"
+              checklist "${spec}tasks.md"
+            fi
           done
 
           for file in *.md .specs/*/*.md; do
@@ -114,7 +118,6 @@ jobs:
         if: ${{ !cancelled() }}
         run: npx --yes markdownlint-cli2@0.25.0
 
-      # rule lines: "<!-- forbid: REGEX -->" or "<!-- forbid(GLOB): REGEX -->", PCRE
       - name: Rules that a pattern can check
         if: ${{ !cancelled() }}
         env:
@@ -126,7 +129,6 @@ jobs:
             while IFS=$'\t' read -r glob pattern; do
               status=0
               matches=$(git grep --cached -nIP -e "$pattern" -- "$glob") || status=$?
-              # 1 = no match, more = bad regex
               if [ "$status" -gt 1 ]; then
                 echo "::error file=$rules::$rules: cannot run this regex: $pattern"
                 failed=1

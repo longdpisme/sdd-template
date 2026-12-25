@@ -1,5 +1,5 @@
 # Tasks
 
-<!-- One code PR by default. Split large work with "## PR 1", "## PR 2". -->
+<!-- Together the tasks cover the whole design. In the order they get done. -->
 
 - [ ] [What to do, and which criteria it meets.]

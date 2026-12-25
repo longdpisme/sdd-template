@@ -1,56 +1,58 @@
 # Hướng dẫn cho người và AI làm việc trong repo
 
-Phạm vi dự án: `docs/brief.md`. Nếu file đó còn chỗ `<...>` thì dự án chưa bắt đầu: hỏi về ý tưởng, rồi mở PR điền brief và viết lại README cho dự án trước khi làm việc khác.
+Phạm vi dự án: `docs/brief.md`. Nếu file đó còn chỗ `<...>` thì dự án chưa bắt đầu: làm mục Khởi động trước.
+
+## Khởi động dự án mới
+
+Người dùng chỉ cần nói ý tưởng. AI làm phần còn lại:
+
+1. Hỏi tối đa 5 câu, trong một lần, về điều thật sự ảnh hưởng tới hướng đi. Phần khác tự chọn phương án đơn giản, và ghi giả định vào mục Chưa chốt của brief.
+2. Mở **một PR khởi động**, chưa có code:
+   - `docs/brief.md` đã điền.
+   - `docs/decision-0002-<tên>.md`: công nghệ và nơi chạy, kèm lý do.
+   - `docs/spec-<tên>.md`: tính năng đầu tiên, nhỏ nhất mà dùng được.
+   - `README.md` viết lại cho dự án này.
+3. Áp dụng cài đặt GitHub bằng hai lệnh dưới. Lệnh nào bị từ chối thì bỏ qua và báo một dòng; quy trình vẫn chạy được, chỉ là GitHub không ép.
+
+   ```sh
+   gh api -X PATCH 'repos/{owner}/{repo}' \
+     -F allow_merge_commit=false -F allow_rebase_merge=false -F allow_squash_merge=true \
+     -F delete_branch_on_merge=true \
+     -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
+   gh api -X POST 'repos/{owner}/{repo}/rulesets' --input .github/ruleset-main.json
+   ```
+
+4. PR khởi động merge xong thì mở PR code đầu tiên. PR này dựng khung app, thay bước tạm trong `.github/workflows/ci.yml` bằng lint, type check, test và build (giữ tên job `check`), và điền mục Lệnh bên dưới.
 
 ## Nguồn sự thật
 
 - Hiện trạng: code và `docs/spec-*.md` (sửa thẳng khi yêu cầu đổi).
 - Lý do: `docs/decision-NNNN-*.md` và `git log`.
 - Bỏ qua decision có `status: superseded`. Không viết lại decision cũ, tạo file mới thay thế.
-- Việc cần làm: mục Tasks trong spec, và issue cho việc chưa có spec.
+- Việc chưa làm: issue, không nằm trong `docs/`. Ngoại lệ là mục Tasks của spec đang làm dở.
 
-## Tính năng mới
+## Quy trình
 
-### 1. PR spec
+**Lỗi, refactor, việc nhỏ:** mở thẳng PR code với dòng `Why`. Sửa lỗi thì thêm test bắt được lỗi đó.
 
-Một PR draft, một file `docs/spec-<tên>.md` chép từ `docs/template-spec.md`, ba bước:
+**Tính năng mới, hoặc thay đổi lớn:**
 
-| Bước | Viết gì | Commit |
-| --- | --- | --- |
-| Requirements | Yêu cầu, Tiêu chí hoàn thành | `docs(<tên>): requirements` |
-| Design | Design, kèm `docs/decision-NNNN-*.md` nếu có lựa chọn khó đảo ngược hoặc nhiều phương án đáng cân nhắc | `docs(<tên>): design` |
-| Tasks | Danh sách PR code, theo thứ tự làm | `docs(<tên>): tasks` |
-
-- Sau mỗi bước: push, rồi **dừng lại chờ duyệt**. Chưa được duyệt thì chưa viết bước sau.
-- Thân commit có dòng `Why:`, và `Rejected:` nếu đã loại phương án nào.
-- Góp ý cho bước trước: sửa bước đó trước, bằng commit mới, rồi sửa các bước sau cho khớp.
-- Duyệt xong tasks: bỏ draft, cập nhật mô tả PR để chờ merge. Trong PR này không có code.
-
-Quyết định lớn, ảnh hưởng nhiều tính năng: mở PR riêng cho decision, trước PR spec.
-
-### 2. PR code
-
-- Bắt đầu khi PR spec đã merge. Mỗi task một PR, và PR đó đánh dấu `[x]` cho task của nó trong spec.
-- Mỗi tiêu chí hoàn thành ứng với ít nhất một test.
-- Khi code cho thấy spec sai: sửa spec trong cùng PR, trước khi sửa code. Nếu đổi yêu cầu thì hỏi trước.
-
-Đổi một tính năng đã có: đi lại các bước trên cùng file spec, thay Tasks cũ bằng tasks mới.
-
-## Việc nhỏ và sửa lỗi
-
-Bỏ qua spec, mở thẳng PR code với dòng `Why`. Sửa lỗi thì thêm test bắt được lỗi đó.
+1. Đọc brief, spec và decision liên quan.
+2. Mở PR spec từ `docs/template-spec.md`, hoặc sửa spec đang có. Lựa chọn khó đảo ngược thì viết decision từ `docs/template-decision.md` trong cùng PR. Dừng lại chờ duyệt; merge PR này là duyệt.
+3. Mở một PR code làm theo spec. Mỗi tiêu chí hoàn thành ứng với ít nhất một test. Chỉ tách nhiều PR khi việc lớn, theo mục Tasks trong spec.
+4. Code cho thấy spec sai, hoặc review làm đổi hướng: sửa docs trước, code sau, trong cùng PR. Nếu đổi yêu cầu thì hỏi trước.
 
 ## Pull request
 
 - Mọi thay đổi đi qua branch và PR. Không push `main`, không tự merge.
-- Mỗi PR một mục đích. Refactor đi PR riêng, giữ nguyên hành vi và test.
+- Mỗi PR một mục đích.
 - Tiêu đề: `feat(server): ...`, `fix(web): ...`, `docs: ...`
 - Mô tả: theo mẫu `Why` / `Rejected` / `Spec` / `Decision` / `Closes`. Bỏ dòng không dùng. PR `feat` cần `Spec: docs/spec-<tên>.md`, hoặc `Spec: không cần, <lý do>`.
-- Mặc định squash merge: tiêu đề và mô tả PR trở thành commit trên `main`, nên cập nhật theo bản cuối trước khi merge. PR spec có thể rebase merge để giữ từng bước.
+- PR được squash merge, nên tiêu đề và mô tả trở thành commit trên `main`. Cập nhật theo bản cuối trước khi merge.
 
 ## Lệnh
 
-<Chưa có. PR code đầu tiên thêm lint, type check, test và build, ghi các lệnh vào đây, và thêm `.github/workflows/ci.yml` để chạy chúng trên mọi PR. Từ đó, chạy hết trước khi push.>
+<PR code đầu tiên điền: cài đặt, chạy, lint, type check, test, build. Từ đó, chạy hết phần kiểm tra trước khi push.>
 
 ## Quy ước
 

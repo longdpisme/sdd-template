@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The branch ruleset requires this check by name.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The first PR with code replaces this step with lint, type check, test and build.
+      - name: Code needs checks
+        run: |
+          code=$(git ls-files | grep -vE '^(\.git|docs/|[^/]+\.md$|LICENSE$)' || true)
+          if [ -n "$code" ]; then
+            echo '::error::Đã có code: thay bước này trong ci.yml bằng lint, type check, test và build.'
+            echo "$code"
+            exit 1
+          fi

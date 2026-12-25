@@ -16,23 +16,23 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
    > Đọc `AGENTS.md` và khởi động dự án. Ý tưởng: ...
 
-   AI hỏi vài câu, cài đặt GitHub, rồi mở PR spec gồm `foundation` và tính năng đầu tiên.
+   AI hỏi vài câu, cài đặt GitHub, rồi mở một PR draft cho `foundation` và tính năng đầu tiên.
 
-3. **Đọc spec.** Chưa ưng thì comment. Ưng thì nói "chốt spec, làm đi".
+3. **Chốt từng phase.** Chưa ưng thì comment. Ưng thì nói "ok requirements", rồi "ok design", rồi "ok tasks".
 
-4. **Merge hai PR.** PR code vào PR spec, rồi PR spec vào `main`. `main` có bản chạy được đầu tiên.
+4. **Merge PR** khi code xong và các check xanh. `main` có bản chạy được đầu tiên.
 
 ## Build a feature
 
 | Bước | Bạn làm | AI làm |
 | --- | --- | --- |
-| 1 | "Tôi muốn ... Viết spec.", rồi trả lời câu hỏi | Hỏi chỗ còn thiếu, rồi mở PR spec dạng draft |
-| 2 | Comment, hoặc "chốt spec, làm đi" | Sửa spec, rồi mở PR code nhắm vào nhánh spec |
-| 3 | Thấy design sai thì comment trên PR spec | Sửa spec trước, rồi sửa code |
-| 4 | Merge PR code vào PR spec | Bỏ draft PR spec; AI review so lại toàn bộ với spec |
-| 5 | Merge PR spec vào `main` | |
+| 1 | "Tôi muốn ...", rồi trả lời câu hỏi | Hỏi chỗ còn thiếu, rồi mở PR draft có `requirements.md` |
+| 2 | Comment, hoặc "ok requirements" | Sửa lại, rồi thêm `design.md` |
+| 3 | Comment, hoặc "ok design" | Sửa lại, rồi thêm `tasks.md` |
+| 4 | Comment, hoặc "ok tasks" | Sửa lại, rồi viết code và test |
+| 5 | Tắt draft rồi merge PR | |
 
-Lỗi và việc nhỏ chỉ cần một PR vào `main`, không cần spec. Không ưng cả hướng đi thì đóng PR spec, `main` không đổi.
+Đổi ý lúc nào cũng được: AI sửa file đó trước, rồi sửa các file sau nó, rồi sửa code. Lỗi và việc nhỏ cũng một PR, không cần spec. Không ưng cả hướng đi thì đóng PR, `main` không đổi.
 
 ## Add a rule
 

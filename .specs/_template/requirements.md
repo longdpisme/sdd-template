@@ -1,4 +1,4 @@
-<!-- Copy this folder to .specs/<feat>/. Keep it short: a few minutes to review. -->
+<!-- Copy one file per phase to .specs/<feat>/. Keep it short: a few minutes to review. -->
 
 # Requirements
 
@@ -12,6 +12,6 @@
 
 ## Acceptance criteria
 
-<!-- One test per line. The code PR ticks a line once its test passes. -->
+<!-- One test per line. Tick a line once its test passes. -->
 
 - [ ] [When ..., then ...]

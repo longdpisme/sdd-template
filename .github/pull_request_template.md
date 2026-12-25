@@ -1,7 +1,6 @@
-<!-- Delete unused lines. A feat PR needs Spec, or "Spec: none, [reason]". -->
-Why:
-Rejected:
-Spec: .specs/
+<!-- What this changes and why, in 1 to 3 sentences. Delete unused lines. -->
+
+Spec: [.specs/<feat>](link), or "none, [reason]"
 Closes #
 
 ## Changes

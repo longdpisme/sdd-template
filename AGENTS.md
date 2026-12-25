@@ -16,7 +16,7 @@ The order is: **spec, then rules, then existing code.**
 
 - Code shows how the system works today. It does not prove that this is right.
 - Code against the spec is a bug: fix the code. If the spec looks wrong, ask; do not pick a side yourself.
-- Code against the rules: do not copy it into new code. Note old cases in the PR description or an issue, and do not mix that fix into the current work.
+- Code against the rules: do not copy it into new code. Note old cases in the PR description, and do not mix that fix into the current work.
 - A spec describes the present, so edit it in place when a requirement changes. Find old reasons with `git log -- .specs/<feat>`.
 
 ## Rules
@@ -46,7 +46,7 @@ The user only has to describe the idea. The AI does the rest:
    gh api -X POST 'repos/{owner}/{repo}/rulesets' --input .github/ruleset-main.json
    ```
 
-   The AI review needs a repository secret that only the user can add: `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY`. Mention it once and do not wait for it.
+   The AI review needs a repository secret that only the user can add: `CLAUDE_CODE_OAUTH_TOKEN`, from `claude setup-token`. Mention it once and do not wait for it.
 4. In the code phase, do the tasks of `foundation` first, then those of the feature.
 
 ## Small changes

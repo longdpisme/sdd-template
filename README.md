@@ -8,13 +8,13 @@ A template for building software with AI, with git as the source of truth. You d
 AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 .specs/
   foundation/          what the project is, its stack, shared choices
-  rules/               rules for code, tests, security, language, Markdown, emoji
+  rules/               rules for code, tests, security, language, Markdown
   <feat>/              one folder per feature
     requirements.md    what is needed, when it is done
     design.md          how, decisions and reasons
     tasks.md           the work
   _template/           the three files to copy
-.github/               PR and issue templates, checks, protection for main
+.github/               PR template, checks, protection for main
 ```
 
 ## Start a new project
@@ -112,7 +112,7 @@ Delete the rules that do not fit your project.
 
 | Check | What it looks at | Blocks a merge into `main` |
 | --- | --- | --- |
-| `SDD` | PR description, phases in order, no code before `tasks.md`, no open box when the PR is ready, links, Markdown format, regex rules | Yes |
+| `SDD` | PR title and description, no code before `tasks.md`, no open box when the PR is ready, Markdown format, regex rules | Yes |
 | `Check` | Lint and tests. Fails if there is code but these were not added | Yes |
 | `AI review` | Whether design matches requirements, tasks match design, code matches tasks and acceptance criteria, and all of it the rules | No. AI can be wrong, so you decide |
 
@@ -120,20 +120,12 @@ GitHub protects `main` in public repos, or in private repos on a paid plan. In a
 
 ## Turn on AI review
 
-Without a secret, the AI review skips itself and stays green. To turn it on, add **one** of these under Settings > Secrets and variables > Actions:
+Without a secret, the AI review skips itself and stays green. To turn it on:
 
-- `CLAUDE_CODE_OAUTH_TOKEN`: uses your Claude plan. Run `claude setup-token` on your computer to get it. Each review counts toward the limits of your plan.
-- `ANTHROPIC_API_KEY`: a key from the [Claude Console](https://platform.claude.com), billed by use.
+1. Run `claude setup-token` on your computer. It needs a Claude plan, and each review counts toward the limits of that plan.
+2. Add the result as `CLAUDE_CODE_OAUTH_TOKEN` under Settings > Secrets and variables > Actions.
 
 It runs after every push to a PR, drafts included, so that each phase gets a review. Large PRs and frequent pushes cost more. In private repos it also uses your GitHub Actions minutes. To turn it off, delete the secret.
-
-## Why it works this way
-
-- **Specs live in git.** Each AI session starts without a memory of the last one, and fixing a plan is cheaper than fixing code.
-- **Spec and code share one PR.** You can compare and correct both in one place before `main` changes.
-- **One approval per phase.** A wrong requirement costs one edited line, not a rewrite of the design and the code.
-- **Reasons live in `design.md`.** They stay next to the design they explain, and `git log` keeps the old ones.
-- **No framework.** A few Markdown files and GitHub Actions are enough.
 
 ## License
 

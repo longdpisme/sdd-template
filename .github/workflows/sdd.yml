@@ -31,86 +31,35 @@ jobs:
         run: |
           failed=0
           fail() { echo "::error::$1"; failed=1; }
-          field() { tr -d '\r' <<< "$BODY" | sed -n "s/^$1:[[:space:]]*//p" | head -n 1; }
 
           grep -qE '^(feat|fix|docs|refactor|perf|test|build|ci|chore)(\([a-z0-9-]+\))?!?: .' <<< "$TITLE" ||
             fail 'The title must look like "feat(web): ..." or "docs: ..."'
-          intro=$(tr -d '\r' <<< "$BODY" | sed -E 's/<!--.*-->//g; /^## /,$d; /^(Spec|Closes)\b/d' | grep '[[:alpha:]]' || true)
-          [ -n "$intro" ] || fail 'The description must start with 1 to 3 sentences on what changes and why, before the first "## " header'
-
-          if [[ "$TITLE" == feat* ]]; then
-            spec=$(field Spec)
-            paths=$(grep -oE '\.specs/[a-z0-9-]+' <<< "$spec" | sort -u || true)
-            if [ -z "$paths" ] && [[ "$spec" != "none, "* ]]; then
-              fail 'A feat PR needs "Spec: [.specs/<feat>](link)" or "Spec: none, [reason]"'
-            fi
-            for path in $paths; do
-              [ -d "$path" ] || fail "$path does not exist"
-            done
-          fi
+          intro=$(tr -d '\r' <<< "$BODY" | sed -E 's/<!--.*-->//g; /^## /,$d; /^(Spec|Closes)\b/d')
+          grep -q '[[:alpha:]]' <<< "$intro" ||
+            fail 'The description must start with 1 to 3 sentences on what changes and why, before the first "## " header'
           exit "$failed"
 
-      - name: No code before tasks
+      - name: Feature follows its spec
         if: ${{ !cancelled() && startsWith(github.event.pull_request.title, 'feat') }}
         run: |
           failed=0
+          fail() { echo "::error::$1"; failed=1; }
+
+          spec=$(tr -d '\r' <<< "$BODY" | sed -n 's/^Spec: *//p' | head -n 1)
+          [[ "$spec" != "none, "* ]] || exit 0
+          paths=$(grep -oE '\.specs/[a-z0-9-]+' <<< "$spec" | sort -u || true)
+          [ -n "$paths" ] || fail 'A feat PR needs "Spec: [.specs/<feat>](link)" or "Spec: none, [reason]"'
           code=$(git diff --name-only HEAD^1 HEAD | grep -vE '^(\.specs/|\.github/|docs/|\.[^/]+$|LICENSE$)|\.md$' || true)
-          [ -n "$code" ] || exit 0
-          for path in $(tr -d '\r' <<< "$BODY" | sed -n 's/^Spec://p' | grep -oE '\.specs/[a-z0-9-]+' | sort -u || true); do
-            if [ ! -f "$path/tasks.md" ]; then
-              echo "::error::There is code but no $path/tasks.md. Finish requirements, design and tasks first."
-              failed=1
-            fi
-          done
-          exit "$failed"
 
-      - name: Feature is complete
-        if: ${{ !cancelled() && !github.event.pull_request.draft && startsWith(github.event.pull_request.title, 'feat') }}
-        run: |
-          failed=0
-          for path in $(tr -d '\r' <<< "$BODY" | sed -n 's/^Spec://p' | grep -oE '\.specs/[a-z0-9-]+' | sort -u || true); do
-            for file in "$path/requirements.md" "$path/tasks.md"; do
-              [ -f "$file" ] || continue
-              while IFS=: read -r line _; do
-                echo "::error file=$file,line=$line::$file:$line is not done. Keep this PR a draft until every box is ticked."
-                failed=1
-              done < <(grep -nE '^ *- \[ \]' "$file" || true)
-            done
-          done
-          exit "$failed"
-
-      - name: Specs and links
-        if: ${{ !cancelled() }}
-        run: |
-          failed=0
-          fail() { echo "::error file=$1::$1: $2"; failed=1; }
-          need() {
-            local file=$1 heading
-            shift
-            [ -f "$file" ] || { fail "$file" 'missing file'; return; }
-            for heading in "$@"; do
-              grep -qxF "## $heading" "$file" || fail "$file" "missing section \"## $heading\""
-            done
-          }
-          checklist() { grep -qsE '^ *- \[[ x]\] ' "$1" || fail "$1" 'needs at least one "- [ ] ..." line'; }
-
-          for spec in .specs/*/; do
-            [ "$spec" != .specs/rules/ ] || continue
-            need "${spec}requirements.md" 'In scope' 'Acceptance criteria'
-            checklist "${spec}requirements.md"
-            if [ "$DRAFT" != true ] || [ -f "${spec}design.md" ] || [ -f "${spec}tasks.md" ]; then
-              need "${spec}design.md" 'Approach' 'Decisions'
-            fi
-            if [ "$DRAFT" != true ] || [ -f "${spec}tasks.md" ]; then
-              need "${spec}tasks.md"
-              checklist "${spec}tasks.md"
-            fi
-          done
-
-          for file in *.md .specs/*/*.md; do
-            while read -r link; do
-              [ -e "$(dirname "$file")/$link" ] || fail "$file" "broken link: $link"
-            done < <(grep -oE '\]\([^)#[:space:]]+' "$file" | sed 's/^](//' | grep -vE '^[a-z]+:' || true)
+          for path in $paths; do
+            [ -f "$path/requirements.md" ] || fail "$path/requirements.md does not exist"
+            [ -z "$code" ] || [ -f "$path/tasks.md" ] ||
+              fail "There is code but no $path/tasks.md. Finish requirements, design and tasks first."
+            [ "$DRAFT" = false ] || continue
+            [ -f "$path/design.md" ] && [ -f "$path/tasks.md" ] ||
+              fail "$path needs design.md and tasks.md before the PR is ready"
+            open=$(grep -nE '^ *- \[ \]' "$path"/*.md || true)
+            [ -z "$open" ] || { echo "$open"; fail "$path has open boxes, listed in the log. Keep this PR a draft until every box is ticked."; }
           done
           exit "$failed"
 

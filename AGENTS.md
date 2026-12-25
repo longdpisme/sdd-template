@@ -84,7 +84,7 @@ To change an existing feature, edit its spec in the same phases; do not add a fo
 - Title: `feat(server): ...`, `fix(web): ...`, `docs: ...`
 - Description, as in the template: 1 to 3 sentences on what changes and why, then `Spec`, `Closes`, Changes, How to test and Not done. Delete unused lines. Not done lists what is missing or untested, so that the reviewer does not have to find out.
 - A `feat` PR needs a `Spec:` line with a link, like `Spec: [.specs/reminder](https://github.com/<owner>/<repo>/tree/feat/reminder/.specs/reminder)`, or `Spec: none, [reason]`. When you finish, point the link at the last commit instead of the branch, because the branch is deleted after the merge.
-- Keep the job names `SDD` and `Check`. The ruleset for `main` waits for checks with exactly these names, so a renamed job blocks every merge.
+- Keep the job ids `SDD` and `Check` in the workflows. The ruleset for `main` waits for checks with exactly these names, so a renamed job blocks every merge.
 - PRs into `main` are squash merged, so the title and description become the commit. Update them before the merge.
 
 ## Commands

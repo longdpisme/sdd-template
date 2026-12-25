@@ -12,8 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  sdd:
-    name: SDD
+  SDD:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -21,8 +20,7 @@ jobs:
       BODY: ${{ github.event.pull_request.body }}
       DRAFT: ${{ github.event.pull_request.draft }}
     steps:
-      - name: Check out the code
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 2
@@ -63,8 +61,7 @@ jobs:
           done
           exit "$failed"
 
-      - name: Markdown format
-        if: ${{ !cancelled() }}
+      - if: ${{ !cancelled() }}
         run: npx --yes markdownlint-cli2@0.25.0
 
       - name: Rules that a pattern can check

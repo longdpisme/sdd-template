@@ -26,7 +26,7 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
 | Bước | Bạn làm | AI làm |
 | --- | --- | --- |
-| 1 | "Tôi muốn ... Viết spec." | Mở PR spec, dạng draft |
+| 1 | "Tôi muốn ... Viết spec.", rồi trả lời câu hỏi | Hỏi chỗ còn thiếu, rồi mở PR spec dạng draft |
 | 2 | Comment, hoặc "chốt spec, làm đi" | Sửa spec, rồi mở PR code nhắm vào nhánh spec |
 | 3 | Thấy design sai thì comment trên PR spec | Sửa spec trước, rồi sửa code |
 | 4 | Merge PR code vào PR spec | Bỏ draft PR spec; AI review so lại toàn bộ với spec |

@@ -2,8 +2,8 @@ name: SDD
 
 on:
   pull_request:
-    # "edited" checks again when the title or the description changes.
-    types: [opened, edited, reopened, synchronize]
+    # edited: đổi tiêu đề, mô tả thì check lại
+    types: [opened, edited, reopened, synchronize, ready_for_review]
 
 permissions:
   contents: read
@@ -13,19 +13,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The branch ruleset requires this check by name.
+  # ruleset gọi tên này, đừng đổi
   sdd:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      TITLE: ${{ github.event.pull_request.title }}
+      BODY: ${{ github.event.pull_request.body }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: PR title and description
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-          BODY: ${{ github.event.pull_request.body }}
         run: |
           failed=0
           fail() { echo "::error::$1"; failed=1; }
@@ -37,13 +37,30 @@ jobs:
 
           if [[ "$TITLE" == feat* ]]; then
             spec=$(field Spec)
-            path=$(grep -oE '\.specs/[a-z0-9-]+' <<< "$spec" | head -n 1 || true)
-            if [ -n "$path" ]; then
-              [ -d "$path" ] || fail "Không có thư mục $path"
-            elif [[ "$spec" != "không cần, "* ]]; then
-              fail 'PR feat cần "Spec: .specs/<feat>" hoặc "Spec: không cần, <lý do>"'
+            paths=$(grep -oE '\.specs/[a-z0-9-]+' <<< "$spec" || true)
+            if [ -z "$paths" ] && [[ "$spec" != "không cần, "* ]]; then
+              fail 'PR feat cần "Spec: .specs/<feat>" hoặc "Spec: không cần, [lý do]"'
             fi
+            for path in $paths; do
+              [ -d "$path" ] || fail "Không có thư mục $path"
+            done
           fi
+          exit "$failed"
+
+      # chỉ PR vào main: spec còn ô trống là chưa xong
+      - name: Feature is complete
+        if: ${{ !cancelled() && !github.event.pull_request.draft && github.base_ref == github.event.repository.default_branch && startsWith(github.event.pull_request.title, 'feat') }}
+        run: |
+          failed=0
+          for path in $(tr -d '\r' <<< "$BODY" | sed -n 's/^Spec://p' | grep -oE '\.specs/[a-z0-9-]+' || true); do
+            for file in "$path/requirements.md" "$path/tasks.md"; do
+              [ -f "$file" ] || continue
+              while IFS=: read -r line _; do
+                echo "::error file=$file,line=$line::$file:$line chưa xong. Để PR ở dạng draft cho tới khi code được gộp vào."
+                failed=1
+              done < <(grep -nE '^ *- \[ \]' "$file" || true)
+            done
+          done
           exit "$failed"
 
       - name: Specs and links
@@ -51,7 +68,7 @@ jobs:
         run: |
           failed=0
           fail() { echo "::error file=$1::$1: $2"; failed=1; }
-          # Usage: need FILE HEADING...
+          # need FILE HEADER...
           need() {
             local file=$1 heading
             shift
@@ -60,13 +77,15 @@ jobs:
               grep -qxF "## $heading" "$file" || fail "$file" "thiếu mục \"## $heading\""
             done
           }
+          checklist() { grep -qsE '^ *- \[[ x]\] ' "$1" || fail "$1" 'cần ít nhất một dòng "- [ ] ..."'; }
 
           for spec in .specs/*/; do
             [ "$spec" != .specs/rules/ ] || continue
-            need "${spec}requirements.md" 'Yêu cầu' 'Tiêu chí hoàn thành'
-            need "${spec}design.md" 'Cách làm' 'Quyết định'
+            need "${spec}requirements.md" 'Requirements' 'Acceptance criteria'
+            need "${spec}design.md" 'Approach' 'Decisions'
             need "${spec}tasks.md"
-            grep -qsE '^- \[[ x]\] ' "${spec}tasks.md" || fail "${spec}tasks.md" 'cần ít nhất một task dạng "- [ ] ..."'
+            checklist "${spec}requirements.md"
+            checklist "${spec}tasks.md"
           done
 
           for file in *.md .specs/*/*.md; do
@@ -76,7 +95,11 @@ jobs:
           done
           exit "$failed"
 
-      # A rule file can hold lines like "<!-- forbid: REGEX -->" (PCRE, one per line).
+      - name: Markdown format
+        if: ${{ !cancelled() }}
+        run: npx --yes markdownlint-cli2@0.25.0
+
+      # luật dạng "<!-- forbid: REGEX -->" hoặc "<!-- forbid(GLOB): REGEX -->", cú pháp PCRE
       - name: Rules that a pattern can check
         if: ${{ !cancelled() }}
         env:
@@ -85,9 +108,10 @@ jobs:
           shopt -s nullglob
           failed=0
           for rules in .specs/rules/*.md; do
-            while IFS= read -r pattern; do
+            while IFS=$'\t' read -r glob pattern; do
               status=0
-              matches=$(git grep --cached -nIP -e "$pattern") || status=$?
+              matches=$(git grep --cached -nIP -e "$pattern" -- "$glob") || status=$?
+              # 1: không thấy gì. Lớn hơn: regex hỏng
               if [ "$status" -gt 1 ]; then
                 echo "::error file=$rules::$rules: không chạy được regex: $pattern"
                 failed=1
@@ -97,6 +121,6 @@ jobs:
                 echo "::error file=$file,line=$line::$file:$line phạm nguyên tắc trong $rules"
                 failed=1
               done <<< "$matches"
-            done < <(sed -n 's/^<!-- forbid: \(.*\) -->$/\1/p' "$rules")
+            done < <(sed -nE 's/^<!-- forbid(\(([^)]*)\))?: (.*) -->$/\2\t\3/p' "$rules" | sed 's/^\t/*\t/')
           done
           exit "$failed"

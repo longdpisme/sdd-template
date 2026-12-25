@@ -1,15 +1,17 @@
-<!-- Chép cả thư mục _template thành .specs/<feat>/. Viết ngắn, đủ để duyệt trong vài phút. -->
+<!-- Chép cả thư mục thành .specs/<feat>/. Viết ngắn. Đọc vài phút là duyệt được. -->
 
-# <Tên tính năng>: requirements
+# [Feature]: requirements
 
-## Yêu cầu
+## Requirements
 
-- <Người dùng làm được gì, giới hạn nào.>
+- [Người dùng làm được gì, giới hạn nào.]
 
-## Không làm
+## Out of scope
 
-- <Thứ cố ý bỏ ra ngoài.>
+- [Thứ cố ý không làm.]
 
-## Tiêu chí hoàn thành
+## Acceptance criteria
 
-- <Khi ... thì ... . Kiểm tra được, nên ứng với một test.>
+<!-- Mỗi dòng một test. Có test qua thì PR code đánh dấu [x]. -->
+
+- [ ] [Khi ... thì ...]

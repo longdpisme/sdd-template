@@ -1,0 +1,12 @@
+{
+  "gitignore": true,
+  "globs": ["**/*.md"],
+  // CLAUDE.md chỉ có dòng import. Mẫu PR và issue không phải văn bản.
+  "ignores": ["CLAUDE.md", ".github/**"],
+  "config": {
+    // tiếng Việt dài, để editor tự xuống dòng
+    "MD013": false,
+    // mẫu có comment ở dòng đầu
+    "MD041": false
+  }
+}

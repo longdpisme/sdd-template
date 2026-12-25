@@ -10,12 +10,12 @@ AGENTS.md              luật làm việc cho AI và người (CLAUDE.md chỉ i
     requirements.md    cần gì, xong khi nào
     design.md          cách làm, quyết định và lý do
     tasks.md           việc phải làm
-  rules/               nguyên tắc chung, mỗi file một nhóm luật
+  rules/               nguyên tắc chung: code, test, bảo mật, markdown, emoji
   _template/           mẫu ba file để chép
 .github/               mẫu PR và issue, các check, luật khóa main
 ```
 
-## Bắt đầu dự án mới
+## Start a new project
 
 1. **Tạo repo.** Bấm **Use this template** trên GitHub, hoặc:
 
@@ -27,54 +27,56 @@ AGENTS.md              luật làm việc cho AI và người (CLAUDE.md chỉ i
 
    > Đọc `AGENTS.md` và khởi động dự án. Ý tưởng: ...
 
-   AI hỏi vài câu, cài đặt GitHub, rồi mở một PR gồm `foundation` và spec của tính năng đầu tiên.
+   AI hỏi vài câu, cài đặt GitHub, rồi mở PR spec gồm `foundation` và tính năng đầu tiên.
 
-3. **Đọc và merge PR đó.** Đây là lần duyệt hướng đi duy nhất trước khi có code.
+3. **Đọc spec.** Chưa ưng thì comment. Ưng thì nói "chốt spec, làm đi".
 
-4. **Nói "làm đi".** AI mở PR code đầu tiên, có test và CI. Merge là có bản chạy được.
+4. **Merge hai PR.** PR code vào PR spec, rồi PR spec vào `main`. `main` có bản chạy được đầu tiên.
 
-## Hằng ngày
+## Build a feature
 
-| Khi | Nói với AI | Số PR |
+```text
+main ◄──────────── PR spec (draft) ◄──────────── PR code
+                   requirements, design, tasks    code, test
+                   chưa ưng thì sửa ở đây         AI so code với spec
+```
+
+| Bước | Bạn làm | AI làm |
 | --- | --- | --- |
-| Lỗi hoặc việc nhỏ | Sửa ... | 1 |
-| Tính năng mới | Tôi muốn ... Viết spec. | 1 PR spec cho cả ba file, rồi 1 PR code |
-| Review chéo, ở phiên AI mới | Đọc spec và diff của PR #... Chỉ báo lỗi thật và chỗ lệch spec. | |
+| 1 | "Tôi muốn ... Viết spec." | Mở PR spec, dạng draft |
+| 2 | Comment, hoặc "chốt spec, làm đi" | Sửa spec, rồi mở PR code nhắm vào nhánh spec |
+| 3 | Thấy design sai thì comment trên PR spec | Sửa spec trước, rồi kéo sang PR code và sửa code |
+| 4 | Merge PR code vào PR spec | Bỏ draft PR spec; AI review so lại toàn bộ với spec |
+| 5 | Merge PR spec vào `main` | |
 
-Khi chưa ưng:
+`main` nhận spec và code trong một commit, nên không bao giờ có spec chưa làm. Không ưng cả hướng đi thì đóng PR spec, `main` không đổi.
 
-| Chưa ưng | Làm gì |
-| --- | --- |
-| Requirements | Comment trên PR spec. AI sửa requirements, rồi sửa design và tasks cho khớp |
-| Design | Comment trên PR spec. AI sửa design và tasks, giữ requirements |
-| Tasks | Comment trên PR spec. AI chỉ sửa tasks |
-| Design, khi đã có code | Comment trên PR code. AI sửa spec trước, code sau, vẫn trong PR đó |
-| Cả hướng đi | Đóng PR spec. Chưa có code nào phải bỏ |
+Lỗi và việc nhỏ chỉ cần một PR vào `main`, không cần spec.
 
-## Thêm nguyên tắc
+## Add a rule
 
 Nói với AI: "Thêm nguyên tắc: ...". Luật được ghi vào `.specs/rules/`, và được kiểm tra theo một trong hai cách:
 
 - **Tìm được bằng regex**, như "không dùng emoji": thêm dòng `<!-- forbid: REGEX -->` vào file luật. Check `sdd` báo đỏ đúng dòng vi phạm, miễn phí.
 - **Cần hiểu ngữ cảnh**, như "logic là hàm thuần": check `ai-review` đọc diff và đánh giá.
 
-Template có sẵn vài luật. Luật nào không hợp với dự án thì xóa.
+Luật nào không hợp với dự án thì xóa.
 
-## Máy kiểm tra gì
+## Checks
 
-| Check | Kiểm tra | Chặn merge |
+| Check | Kiểm tra | Chặn merge vào `main` |
 | --- | --- | --- |
-| `sdd` | Mô tả PR, spec đủ file và đủ mục, link, luật dạng regex | Có |
+| `sdd` | Mô tả PR, spec đủ mục và hết ô trống, link, định dạng markdown, luật dạng regex | Có |
 | `check` | Lint và test. Có code mà chưa thêm chúng thì báo đỏ | Có |
-| `ai-review` | PR có phạm `.specs/rules/` hoặc lệch spec không | Không, vì AI có thể sai; bạn quyết định |
+| `ai-review` | Code có khớp spec và `.specs/rules/` không | Không, vì AI có thể sai; bạn quyết định |
 
 GitHub chỉ khóa được `main` khi repo public hoặc có gói trả phí. Repo private miễn phí vẫn chạy đủ các check, chỉ là không chặn nút merge.
 
-## Bật AI review
+## Turn on AI review
 
 Chưa có secret thì `ai-review` tự bỏ qua và vẫn xanh. Để bật, thêm **một** trong hai secret ở Settings > Secrets and variables > Actions:
 
 - `CLAUDE_CODE_OAUTH_TOKEN`: dùng gói Claude đang có. Chạy `claude setup-token` trên máy để lấy token. Mỗi lần review trừ vào hạn mức của gói.
 - `ANTHROPIC_API_KEY`: key từ [Claude Console](https://platform.claude.com), trả tiền theo lượng dùng.
 
-Workflow chạy lại sau mỗi lần push lên PR, trừ PR draft, nên PR lớn hoặc push nhiều lần thì tốn hơn. Repo private còn trừ vào số phút GitHub Actions. Muốn tắt thì xóa secret.
+Workflow chạy sau mỗi lần push lên PR code, và khi PR spec bỏ draft. PR lớn hoặc push nhiều lần thì tốn hơn. Repo private còn trừ vào số phút GitHub Actions. Muốn tắt thì xóa secret.

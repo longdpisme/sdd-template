@@ -1,11 +1,12 @@
-<!-- Bỏ dòng không dùng. PR feat cần Spec; nếu không cần thì ghi "không cần, <lý do>". -->
+<!-- Dòng thừa thì xóa. PR feat cần Spec, không cần thì ghi "không cần, [lý do]". -->
 Why:
 Rejected:
 Spec: .specs/
 Closes #
 
-## Việc đã làm
+## Changes
+
 - [ ]
 
-## Cách kiểm tra
+## How to test
 

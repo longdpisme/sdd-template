@@ -3,12 +3,12 @@ name: Lỗi
 about: Chạy khác với spec hoặc khác mong đợi
 ---
 
-## Các bước gặp lỗi
+## Steps to reproduce
 
 1.
 
-## Kết quả thấy được
+## Actual result
 
-## Kết quả đúng
+## Expected result
 
-<!-- Link tới spec nếu có. -->
+<!-- Có spec thì dán link. -->

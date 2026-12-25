@@ -1,0 +1,80 @@
+name: SDD
+
+on:
+  pull_request:
+    # "edited" checks again when the title or the description changes.
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdd-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The branch ruleset requires this check by name.
+  sdd:
+    # A spec PR stays a draft until its last step, so it may be incomplete.
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: PR title and description
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          failed=0
+          fail() { echo "::error::$1"; failed=1; }
+          field() { tr -d '\r' <<< "$BODY" | sed -n "s/^$1:[[:space:]]*//p" | head -n 1; }
+
+          grep -qE '^(feat|fix|docs|refactor|perf|test|build|ci|chore)(\([a-z0-9-]+\))?!?: .' <<< "$TITLE" ||
+            fail 'Tiêu đề phải có dạng "feat(web): ..." hoặc "docs: ..."'
+          [ -n "$(field Why)" ] || fail 'Mô tả cần dòng "Why:" nói vì sao có thay đổi này'
+
+          if [[ "$TITLE" == feat* ]]; then
+            spec=$(field Spec)
+            path=$(grep -oE 'docs/spec-[a-z0-9-]+\.md' <<< "$spec" | head -n 1 || true)
+            if [ -n "$path" ]; then
+              [ -f "$path" ] || fail "Không có file $path"
+            elif [[ "$spec" != "không cần, "* ]]; then
+              fail 'PR feat cần "Spec: docs/spec-<tên>.md" hoặc "Spec: không cần, <lý do>"'
+            fi
+          fi
+          exit "$failed"
+
+      - name: Specs, decisions and links
+        if: ${{ !cancelled() }}
+        run: |
+          shopt -s nullglob
+          failed=0
+          fail() { echo "::error file=$1::$1: $2"; failed=1; }
+
+          for file in docs/spec-*.md; do
+            for heading in 'Yêu cầu' 'Tiêu chí hoàn thành' 'Design' 'Tasks'; do
+              grep -qxF "## $heading" "$file" || fail "$file" "thiếu mục \"## $heading\""
+            done
+          done
+
+          for file in docs/decision-*.md; do
+            grep -qE '^date: [0-9]{4}-[0-9]{2}-[0-9]{2}$' "$file" || fail "$file" 'date phải có dạng YYYY-MM-DD'
+            if grep -qx 'status: superseded' "$file"; then
+              next=$(sed -n 's/^superseded-by: //p' "$file")
+              [ -n "$next" ] && compgen -G "docs/decision-$next-*.md" > /dev/null ||
+                fail "$file" 'superseded-by phải là số của một decision đang có'
+            elif ! grep -qx 'status: accepted' "$file"; then
+              fail "$file" 'status phải là accepted hoặc superseded'
+            fi
+          done
+
+          for file in *.md docs/*.md; do
+            while read -r link; do
+              [ -e "$(dirname "$file")/$link" ] || fail "$file" "link hỏng: $link"
+            done < <(grep -oE '\]\([^)#[:space:]]+' "$file" | sed 's/^](//' | grep -vE '^[a-z]+:' || true)
+          done
+          exit "$failed"

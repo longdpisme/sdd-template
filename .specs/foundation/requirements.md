@@ -1,26 +1,26 @@
-# <Tên dự án>: requirements
+# [Project]: requirements
 
-<Dự án là gì, cho ai, giải quyết việc gì. Một hai câu.>
+[Dự án là gì, cho ai, giải quyết việc gì. Một hai câu.]
 
-## Yêu cầu
+## Requirements
 
-<!-- Phạm vi v1. Chi tiết từng tính năng nằm ở .specs/<feat>/. -->
+<!-- Phạm vi v1. Chi tiết nằm ở .specs/<feat>/. -->
 
-- <Tính năng phải có.>
+- [Tính năng phải có.]
 
-## Không làm
+## Out of scope
 
-- <Thứ cố ý chưa làm ở v1.>
+- [Thứ cố ý chưa làm ở v1.]
 
-## Ràng buộc
+## Constraints
 
-- <Ví dụ: chạy miễn phí, không lưu dữ liệu cá nhân.>
+- [Ví dụ: chạy miễn phí, không lưu dữ liệu cá nhân.]
 
-## Tiêu chí hoàn thành
+## Acceptance criteria
 
-- Clone về, chạy được app bằng các lệnh trong mục Lệnh của `AGENTS.md`.
-- Check `check` trên GitHub chạy lint, type check, test và build.
+- [ ] Clone về, chạy được app bằng các lệnh trong mục Commands của `AGENTS.md`.
+- [ ] Check `check` trên GitHub chạy lint, type check, test và build.
 
-## Chưa chốt
+## Open questions
 
-- <Câu hỏi còn mở, và đang giả định thế nào.>
+- [Câu hỏi còn mở, đang giả định thế nào.]

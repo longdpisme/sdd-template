@@ -5,8 +5,6 @@
   "ignores": ["CLAUDE.md", ".github/**"],
   "config": {
     // long lines fine, editor wraps
-    "MD013": false,
-    // template starts with a comment
-    "MD041": false
+    "MD013": false
   }
 }

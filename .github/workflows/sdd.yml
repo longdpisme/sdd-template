@@ -21,13 +21,16 @@ jobs:
     env:
       TITLE: ${{ github.event.pull_request.title }}
       BODY: ${{ github.event.pull_request.body }}
+      HEAD: ${{ github.head_ref }}
+      BASE: ${{ github.base_ref }}
+      MAIN: ${{ github.event.repository.default_branch }}
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: PR title and description
+      - name: PR title, description and order
         run: |
           failed=0
           fail() { echo "::error::$1"; failed=1; }
@@ -46,6 +49,16 @@ jobs:
             for path in $paths; do
               [ -d "$path" ] || fail "$path does not exist"
             done
+
+            # order: code PR -> spec/<feat> -> main
+            branches=${paths//.specs\//spec/}
+            if [ -n "$paths" ] && [ "$BASE" = "$MAIN" ]; then
+              grep -qxF -e "$HEAD" <<< "$branches" ||
+                fail "Only a spec PR goes into $MAIN, from the branch ${branches//$'\n'/ or }. Point a code PR at that branch instead"
+            elif [ -n "$paths" ]; then
+              grep -qxF -e "$BASE" <<< "$branches" ||
+                fail "A code PR goes into ${branches//$'\n'/ or }, not into $BASE"
+            fi
           fi
           exit "$failed"
 

@@ -79,7 +79,7 @@ To change an existing feature, edit its spec and replace the old tasks; do not a
 
 - Every change goes through a branch and a PR. Never push to `main`, never merge on your own.
 - One purpose per PR.
-- Branch: `<type>/<name>`, in short English words joined by hyphens, like `fix/past-due-time`. The type matches the title. Features use the two names above; further code PRs add a number, like `feat/reminder-2`. A tool that names its own branches may keep them.
+- Branch: `<type>/<name>`, in short English words joined by hyphens, like `fix/past-due-time`. The type matches the title. Features use the two names above; further code PRs add a number, like `feat/reminder-2`. A tool that names its own branches may keep them, except for `spec/<feat>`: the `SDD` check uses that name to keep the order code PR, spec PR, `main`.
 - Title: `feat(server): ...`, `fix(web): ...`, `docs: ...`
 - Description: `Why` / `Rejected` / `Spec` / `Closes`, then Changes, How to test and Not done, as in the template. Delete unused lines. Not done lists what is missing or untested, so that the reviewer does not have to find out. A `feat` PR needs `Spec: .specs/<feat>`, or `Spec: none, [reason]`.
 - PRs into `main` are squash merged, so the title and description become the commit. Update them before the merge.

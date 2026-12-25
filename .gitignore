@@ -1,9 +1,5 @@
-node_modules/
-dist/
 .env
-*.sqlite
-*.sqlite-*
+.env.*
+!.env.example
 *.log
 .DS_Store
-test-results/
-playwright-report/

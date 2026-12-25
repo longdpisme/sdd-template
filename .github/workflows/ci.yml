@@ -13,13 +13,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
-    name: Check
+  Check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out the code
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Code needs checks

@@ -40,9 +40,9 @@ Nói với AI: "Thêm nguyên tắc: ...". Luật nằm trong `.specs/rules/`. L
 
 ## Turn on AI review
 
-Thêm **một** trong hai secret ở Settings > Secrets and variables > Actions. Chưa có secret thì check này tự bỏ qua.
+Chưa có secret thì check này tự bỏ qua. Để bật:
 
-- `CLAUDE_CODE_OAUTH_TOKEN`: dùng gói Claude đang có. Chạy `claude setup-token` trên máy để lấy token.
-- `ANTHROPIC_API_KEY`: key từ [Claude Console](https://platform.claude.com), trả tiền theo lượng dùng.
+1. Chạy `claude setup-token` trên máy. Cần có gói Claude, và mỗi lần review tính vào hạn mức của gói.
+2. Thêm kết quả vào Settings > Secrets and variables > Actions, với tên `CLAUDE_CODE_OAUTH_TOKEN`.
 
-Ví dụ spec, danh sách check và lý do của cách làm này nằm trong [README tiếng Anh](README.md).
+Ví dụ spec và danh sách check nằm trong [README tiếng Anh](README.md).

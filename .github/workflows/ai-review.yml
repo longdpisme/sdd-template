@@ -13,19 +13,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ai-review:
-    name: AI review
+  Review:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      ENABLED: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      ENABLED: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
-      - name: Skip without a secret
-        if: ${{ env.ENABLED != 'true' }}
+      - if: ${{ env.ENABLED != 'true' }}
         run: echo '::notice::AI review is off. See "Turn on AI review" in the README of sdd-template.'
 
-      - name: Check out the code
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         if: ${{ env.ENABLED == 'true' }}
         with:
           persist-credentials: false
@@ -40,12 +37,10 @@ jobs:
           gh pr diff ${{ github.event.pull_request.number }} > pr.diff
           printf '%s\n\n%s\n' "$TITLE" "$BODY" > pr.txt
 
-      - name: Compare with the spec and the rules
-        uses: anthropics/claude-code-action@v1
+      - uses: anthropics/claude-code-action@v1
         id: review
         if: ${{ env.ENABLED == 'true' }}
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           prompt: |
@@ -94,11 +89,4 @@ jobs:
             .violations[]
             | "::error file=\(.file | prop),line=\(.line | prop)::\(.problem | data) (\(.rule | data))"
           ' <<< "$RESULT"
-          jq -r '
-            def cell: tostring | gsub("[\r\n]+"; " ") | gsub("\\|"; "\\|");
-            if .violations == [] then "No broken rules, no mismatch with the spec."
-            else "| Where | Problem | Source |", "| --- | --- | --- |",
-              (.violations[] | "| \(.file | cell):\(.line) | \(.problem | cell) | \(.rule | cell) |")
-            end
-          ' <<< "$RESULT" >> "$GITHUB_STEP_SUMMARY"
           jq -e '.violations == []' <<< "$RESULT" > /dev/null

@@ -16,7 +16,7 @@ The order is: **spec, then rules, then existing code.**
 
 - Code shows how the system works today. It does not prove that this is right.
 - Code against the spec is a bug: fix the code. If the spec looks wrong, ask; do not pick a side yourself.
-- Code against the rules: do not copy it into new code. Note old cases in the PR description or an issue, and do not mix that fix into the current work.
+- Code against the rules: do not copy it into new code. Note old cases in the PR description, and do not mix that fix into the current work.
 - A spec describes the present, so edit it in place when a requirement changes. Find old reasons with `git log -- .specs/<feat>`.
 
 ## Rules
@@ -46,7 +46,7 @@ The user only has to describe the idea. The AI does the rest:
    gh api -X POST 'repos/{owner}/{repo}/rulesets' --input .github/ruleset-main.json
    ```
 
-   The AI review needs a repository secret that only the user can add: `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY`. Mention it once and do not wait for it.
+   The AI review needs a repository secret that only the user can add: `CLAUDE_CODE_OAUTH_TOKEN`, from `claude setup-token`. Mention it once and do not wait for it.
 4. In the code phase, do the tasks of `foundation` first, then those of the feature.
 
 ## Small changes
@@ -84,7 +84,7 @@ To change an existing feature, edit its spec in the same phases; do not add a fo
 - Title: `feat(server): ...`, `fix(web): ...`, `docs: ...`
 - Description, as in the template: 1 to 3 sentences on what changes and why, then `Spec`, `Closes`, Changes, How to test and Not done. Delete unused lines. Not done lists what is missing or untested, so that the reviewer does not have to find out.
 - A `feat` PR needs a `Spec:` line with a link, like `Spec: [.specs/reminder](https://github.com/<owner>/<repo>/tree/feat/reminder/.specs/reminder)`, or `Spec: none, [reason]`. When you finish, point the link at the last commit instead of the branch, because the branch is deleted after the merge.
-- Keep the job names `SDD` and `Check`. The ruleset for `main` waits for checks with exactly these names, so a renamed job blocks every merge.
+- Keep the job ids `SDD` and `Check` in the workflows. The ruleset for `main` waits for checks with exactly these names, so a renamed job blocks every merge.
 - PRs into `main` are squash merged, so the title and description become the commit. Update them before the merge.
 
 ## Commands

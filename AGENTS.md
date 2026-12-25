@@ -8,6 +8,8 @@ Rules for people and AI. Specs live in the hidden folder `.specs/`. Many search 
 
 If `.specs/foundation/` still has `[...]` blanks, the project has not started: do Start a new project first.
 
+Start every session by listing the open PRs. Work in progress lives there, not on `main`: an open spec PR may already cover what you are asked to do.
+
 ## When sources disagree
 
 The order is: **spec, then rules, then existing code.**
@@ -28,7 +30,7 @@ The order is: **spec, then rules, then existing code.**
 
 The user only has to describe the idea. The AI does the rest:
 
-1. Ask at most 5 questions, all at once, about what really changes the direction. For the rest, pick the simple option and note the assumption under Open questions in `.specs/foundation/requirements.md`.
+1. Interview the user, as in step 1 of Build a feature, about the project and its first feature. For the rest, pick the simple option and note the assumption under Open questions in `.specs/foundation/requirements.md`.
 2. Open the first **spec PR**, as described in Build a feature. It contains:
    - `.specs/foundation/`, filled in.
    - `.specs/<feat>/` for the first feature, the smallest one that is useful.
@@ -62,13 +64,14 @@ A new feature or a large change takes two stacked PRs. If a requirement is uncle
 | State | Draft until the code is merged into it | Open |
 | Title | `feat(<feat>): ...` | `feat(<feat>): ...` |
 
-1. **Write the spec.** Copy `.specs/_template/` to `.specs/<feat>/` and write all three files, or edit the existing spec. Open the spec PR as a draft, without code. Stop and wait for the user to approve.
-2. **Revise the spec.** Fix the file that got feedback, then bring the later ones in line, in the order requirements, design, tasks.
-3. **Write the code.** After approval, branch `feat/<feat>` from `spec/<feat>` and open the code PR. Tick `[x]` in `tasks.md` as work is done, and in `requirements.md` once the test for that criterion passes.
-4. **Change the spec while coding.** Edit it on `spec/<feat>`, merge that branch into `feat/<feat>`, then fix the code. In the code PR, change nothing in the spec except the ticks. Ask before you change `requirements.md`.
-5. **Merge the code.** The user merges the code PR into `spec/<feat>`. For large work with several code PRs, repeat from step 3.
-6. **Finish.** When no box is open, update the description of the spec PR and mark it ready. The AI review compares the whole result with the spec again. Fix what it finds on `spec/<feat>`.
-7. The user merges the spec PR into `main`: one commit with spec and code.
+1. **Interview.** Before you write requirements, ask what a business analyst would: who needs it and why, the main flow, limits and numbers, what happens when things go wrong, what to leave out, and how to tell that it is done. Skip what the user, the specs or the code already answer. Ask at most 5 questions at once, each with the answer you suggest. Ask again only if the answers open something new.
+2. **Write the spec.** Copy `.specs/_template/` to `.specs/<feat>/` and write all three files, or edit the existing spec. Open the spec PR as a draft, without code. Stop and wait for the user to approve.
+3. **Revise the spec.** Fix the file that got feedback, then bring the later ones in line, in the order requirements, design, tasks.
+4. **Write the code.** After approval, branch `feat/<feat>` from `spec/<feat>` and open the code PR. Tick `[x]` in `tasks.md` as work is done, and in `requirements.md` once the test for that criterion passes.
+5. **Change the spec while coding.** Edit it on `spec/<feat>`, merge that branch into `feat/<feat>`, then fix the code. In the code PR, change nothing in the spec except the ticks. Ask before you change `requirements.md`.
+6. **Merge the code.** The user merges the code PR into `spec/<feat>`. For large work with several code PRs, repeat from step 4.
+7. **Finish.** When no box is open, update the description of the spec PR and mark it ready. The AI review compares the whole result with the spec again. Fix what it finds on `spec/<feat>`.
+8. The user merges the spec PR into `main`: one commit with spec and code.
 
 To change an existing feature, edit its spec and replace the old tasks; do not add a folder. A choice for the whole project goes in `.specs/foundation/design.md`.
 
@@ -76,8 +79,9 @@ To change an existing feature, edit its spec and replace the old tasks; do not a
 
 - Every change goes through a branch and a PR. Never push to `main`, never merge on your own.
 - One purpose per PR.
+- Branch: `<type>/<name>`, in short English words joined by hyphens, like `fix/past-due-time`. The type matches the title. Features use the two names above; further code PRs add a number, like `feat/reminder-2`. A tool that names its own branches may keep them.
 - Title: `feat(server): ...`, `fix(web): ...`, `docs: ...`
-- Description: `Why` / `Rejected` / `Spec` / `Closes`, as in the template. Delete unused lines. A `feat` PR needs `Spec: .specs/<feat>`, or `Spec: none, [reason]`.
+- Description: `Why` / `Rejected` / `Spec` / `Closes`, then Changes, How to test and Not done, as in the template. Delete unused lines. Not done lists what is missing or untested, so that the reviewer does not have to find out. A `feat` PR needs `Spec: .specs/<feat>`, or `Spec: none, [reason]`.
 - PRs into `main` are squash merged, so the title and description become the commit. Update them before the merge.
 
 ## Commands

@@ -45,7 +45,7 @@ main <------------ spec PR (draft) <------------ code PR
 
 | Step | You | The AI |
 | --- | --- | --- |
-| 1 | "I want ... Write the spec." | Opens the spec PR as a draft |
+| 1 | "I want ... Write the spec.", then answer the questions | Asks what is missing, then opens the spec PR as a draft |
 | 2 | Comment, or "spec approved, build it" | Revises the spec, then opens the code PR on top of it |
 | 3 | Comment on the spec PR if the design turns out wrong | Fixes the spec first, then the code |
 | 4 | Merge the code PR into the spec PR | Marks the spec PR ready; the AI review checks the whole result |

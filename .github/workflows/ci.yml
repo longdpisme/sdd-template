@@ -24,7 +24,7 @@ jobs:
       # The first PR with code replaces this step with lint, type check, test and build.
       - name: Code needs checks
         run: |
-          code=$(git ls-files | grep -vE '^(\.git|docs/|[^/]+\.md$|LICENSE$)' || true)
+          code=$(git ls-files | grep -vE '^(\.git|\.specs/|docs/|[^/]+\.md$|LICENSE$)' || true)
           if [ -n "$code" ]; then
             echo '::error::Đã có code: thay bước này trong ci.yml bằng lint, type check, test và build.'
             echo "$code"

@@ -26,7 +26,7 @@ jobs:
       # placeholder. first code PR swaps in lint, type check, tests, build
       - name: Code needs checks
         run: |
-          code=$(git ls-files | grep -vE '^(\.git|\.specs/|docs/|[^/]+\.md$|LICENSE$|\.markdownlint)' || true)
+          code=$(git ls-files | grep -vE '^(\.git|\.specs/|docs/|[^/]+\.md$|LICENSE$|\.markdownlint|\.editorconfig$)' || true)
           if [ -n "$code" ]; then
             echo '::error::There is code now: replace this step in ci.yml with lint, type check, tests and build.'
             echo "$code"

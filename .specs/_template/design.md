@@ -1,11 +1,11 @@
-# [Feature]: design
+# Design
 
 ## Approach
 
-[API, luồng dữ liệu, trạng thái, xử lý lỗi.]
+[API, data flow, states, error handling.]
 
 ## Decisions
 
-<!-- Chỉ ghi lựa chọn khó đảo ngược hoặc nhiều phương án. Không có thì ghi "Không có". -->
+<!-- Only choices that are hard to undo or had real alternatives. None? Write "None". -->
 
-- **[Chọn gì].** Vì: [lý do]. Đã loại: [phương án khác, vì sao].
+- **[What was chosen].** Why: [reason]. Rejected: [alternative, and why].

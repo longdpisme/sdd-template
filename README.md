@@ -1,82 +1,134 @@
 # sdd-template
 
-Template để phát triển dự án cùng AI, lấy git làm nguồn sự thật. Tạo repo từ đây là làm được ngay: bạn nói ý tưởng và duyệt PR, AI lo phần còn lại. Không có code, nên dùng được với mọi ngôn ngữ và mọi AI đọc `AGENTS.md`.
+[Tiếng Việt](README.vi.md)
+
+A template for building software with AI, with git as the source of truth. You describe the idea and review pull requests; the AI writes the specs, code and tests. It holds no code, so it works with any language and any AI tool that reads `AGENTS.md`.
 
 ```text
-AGENTS.md              luật làm việc cho AI và người (CLAUDE.md chỉ import file này)
+AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 .specs/
-  foundation/          dự án làm gì, công nghệ, lựa chọn chung
-  <feat>/              mỗi tính năng một thư mục
-    requirements.md    cần gì, xong khi nào
-    design.md          cách làm, quyết định và lý do
-    tasks.md           việc phải làm
-  rules/               nguyên tắc chung: code, test, bảo mật, markdown, emoji
-  _template/           mẫu ba file để chép
-.github/               mẫu PR và issue, các check, luật khóa main
+  foundation/          what the project is, its stack, shared choices
+  rules/               rules for code, tests, security, language, Markdown, emoji
+  <feat>/              one folder per feature
+    requirements.md    what is needed, when it is done
+    design.md          how, decisions and reasons
+    tasks.md           the work
+  _template/           the three files to copy
+.github/               PR and issue templates, checks, protection for main
 ```
 
 ## Start a new project
 
-1. **Tạo repo.** Bấm **Use this template** trên GitHub, hoặc:
+1. **Create the repo.** Click **Use this template** on GitHub, or run:
 
    ```sh
-   gh repo create ten-du-an --private --clone --template longdpisme/sdd-template
+   gh repo create my-project --private --clone --template longdpisme/sdd-template
    ```
 
-2. **Mở AI trong repo và nói ý tưởng:**
+2. **Open your AI tool in the repo and describe the idea**, in your own language:
 
-   > Đọc `AGENTS.md` và khởi động dự án. Ý tưởng: ...
+   > Read `AGENTS.md` and start the project. The idea: ...
 
-   AI hỏi vài câu, cài đặt GitHub, rồi mở PR spec gồm `foundation` và tính năng đầu tiên.
+   The AI asks a few questions, applies the GitHub settings, and opens a spec PR with the foundation and the first feature.
 
-3. **Đọc spec.** Chưa ưng thì comment. Ưng thì nói "chốt spec, làm đi".
+3. **Read the spec.** Comment on what you want changed. When it is right, say "spec approved, build it".
 
-4. **Merge hai PR.** PR code vào PR spec, rồi PR spec vào `main`. `main` có bản chạy được đầu tiên.
+4. **Merge two PRs.** The code PR into the spec PR, then the spec PR into `main`. Now `main` has a first version that runs.
 
 ## Build a feature
 
 ```text
-main ◄──────────── PR spec (draft) ◄──────────── PR code
-                   requirements, design, tasks    code, test
-                   chưa ưng thì sửa ở đây         AI so code với spec
+main <------------ spec PR (draft) <------------ code PR
+                   requirements, design, tasks   code, tests
+                   change the plan here          AI compares code with spec
 ```
 
-| Bước | Bạn làm | AI làm |
+| Step | You | The AI |
 | --- | --- | --- |
-| 1 | "Tôi muốn ... Viết spec." | Mở PR spec, dạng draft |
-| 2 | Comment, hoặc "chốt spec, làm đi" | Sửa spec, rồi mở PR code nhắm vào nhánh spec |
-| 3 | Thấy design sai thì comment trên PR spec | Sửa spec trước, rồi kéo sang PR code và sửa code |
-| 4 | Merge PR code vào PR spec | Bỏ draft PR spec; AI review so lại toàn bộ với spec |
-| 5 | Merge PR spec vào `main` | |
+| 1 | "I want ... Write the spec." | Opens the spec PR as a draft |
+| 2 | Comment, or "spec approved, build it" | Revises the spec, then opens the code PR on top of it |
+| 3 | Comment on the spec PR if the design turns out wrong | Fixes the spec first, then the code |
+| 4 | Merge the code PR into the spec PR | Marks the spec PR ready; the AI review checks the whole result |
+| 5 | Merge the spec PR into `main` | |
 
-`main` nhận spec và code trong một commit, nên không bao giờ có spec chưa làm. Không ưng cả hướng đi thì đóng PR spec, `main` không đổi.
+`main` gets spec and code in one commit, so it never holds a spec that was not built. If you drop the idea, close the spec PR and `main` stays as it was.
 
-Lỗi và việc nhỏ chỉ cần một PR vào `main`, không cần spec.
+Bugs and small work take one PR into `main` and no spec.
+
+## Example spec
+
+A small feature, `.specs/reminder/`, shortened to one block:
+
+```markdown
+# Requirements
+
+## In scope
+
+- Set a reminder for a note, at a date and time in the future.
+- Get one browser notification at that time.
+
+## Out of scope
+
+- Repeating reminders, email.
+
+## Acceptance criteria
+
+- [ ] When the time comes, then one notification with the note's title appears.
+- [ ] When the chosen time is in the past, then the form shows an error and saves nothing.
+- [ ] When the note is deleted, then its reminder never fires.
+
+# Design
+
+## Approach
+
+A `reminders` table with `noteId` and `dueAt`. The page checks for due reminders every 30 seconds.
+
+## Decisions
+
+- **Check while the page is open.** Why: no push server to run. Rejected: Web Push, which needs keys and a service worker for a feature nobody has tried yet.
+
+# Tasks
+
+- [ ] Add the table, and delete reminders together with their note.
+- [ ] Add the form, with the check for past times.
+- [ ] Show due reminders once.
+```
 
 ## Add a rule
 
-Nói với AI: "Thêm nguyên tắc: ...". Luật được ghi vào `.specs/rules/`, và được kiểm tra theo một trong hai cách:
+Tell the AI: "Add a rule: ...". It goes into `.specs/rules/` and is checked in one of two ways:
 
-- **Tìm được bằng regex**, như "không dùng emoji": thêm dòng `<!-- forbid: REGEX -->` vào file luật. Check `sdd` báo đỏ đúng dòng vi phạm, miễn phí.
-- **Cần hiểu ngữ cảnh**, như "logic là hàm thuần": check `ai-review` đọc diff và đánh giá.
+- **A regex can find it**, like "no emoji": a `<!-- forbid: REGEX -->` line in the rule file. The `SDD` check fails on the exact line, for free.
+- **It takes judgment**, like "logic is pure functions": the AI review reads the diff.
 
-Luật nào không hợp với dự án thì xóa.
+Delete the rules that do not fit your project.
 
 ## Checks
 
-| Check | Kiểm tra | Chặn merge vào `main` |
+| Check | What it looks at | Blocks a merge into `main` |
 | --- | --- | --- |
-| `sdd` | Mô tả PR, spec đủ mục và hết ô trống, link, định dạng markdown, luật dạng regex | Có |
-| `check` | Lint và test. Có code mà chưa thêm chúng thì báo đỏ | Có |
-| `ai-review` | Code có khớp spec và `.specs/rules/` không | Không, vì AI có thể sai; bạn quyết định |
+| `SDD` | PR description, complete specs, links, Markdown format, regex rules | Yes |
+| `Check` | Lint and tests. Fails if there is code but these were not added | Yes |
+| `AI review` | Whether the code matches the spec and the rules | No. AI can be wrong, so you decide |
 
-GitHub chỉ khóa được `main` khi repo public hoặc có gói trả phí. Repo private miễn phí vẫn chạy đủ các check, chỉ là không chặn nút merge.
+GitHub protects `main` in public repos, or in private repos on a paid plan. In a free private repo the checks still run, but they do not block the merge button.
 
 ## Turn on AI review
 
-Chưa có secret thì `ai-review` tự bỏ qua và vẫn xanh. Để bật, thêm **một** trong hai secret ở Settings > Secrets and variables > Actions:
+Without a secret, the AI review skips itself and stays green. To turn it on, add **one** of these under Settings > Secrets and variables > Actions:
 
-- `CLAUDE_CODE_OAUTH_TOKEN`: dùng gói Claude đang có. Chạy `claude setup-token` trên máy để lấy token. Mỗi lần review trừ vào hạn mức của gói.
-- `ANTHROPIC_API_KEY`: key từ [Claude Console](https://platform.claude.com), trả tiền theo lượng dùng.
+- `CLAUDE_CODE_OAUTH_TOKEN`: uses your Claude plan. Run `claude setup-token` on your computer to get it. Each review counts toward the limits of your plan.
+- `ANTHROPIC_API_KEY`: a key from the [Claude Console](https://platform.claude.com), billed by use.
 
-Workflow chạy sau mỗi lần push lên PR code, và khi PR spec bỏ draft. PR lớn hoặc push nhiều lần thì tốn hơn. Repo private còn trừ vào số phút GitHub Actions. Muốn tắt thì xóa secret.
+It runs after every push to a code PR, and when a spec PR leaves draft. Large PRs and frequent pushes cost more. In private repos it also uses your GitHub Actions minutes. To turn it off, delete the secret.
+
+## Why it works this way
+
+- **Specs live in git.** Each AI session starts without a memory of the last one, and fixing a plan is cheaper than fixing code.
+- **The code PR targets the spec PR.** You can compare and correct both in one place before `main` changes.
+- **Reasons live in `design.md`.** They stay next to the design they explain, and `git log` keeps the old ones.
+- **No framework.** A few Markdown files and GitHub Actions are enough.
+
+## License
+
+[MIT](LICENSE). Projects made from this template may delete the license file and use any license.

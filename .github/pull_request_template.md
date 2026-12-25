@@ -1,4 +1,4 @@
-<!-- Dòng thừa thì xóa. PR feat cần Spec, không cần thì ghi "không cần, [lý do]". -->
+<!-- Delete unused lines. A feat PR needs Spec, or "Spec: none, [reason]". -->
 Why:
 Rejected:
 Spec: .specs/

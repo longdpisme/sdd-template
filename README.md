@@ -14,7 +14,7 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
     design.md          how, decisions and reasons
     tasks.md           the work
   _template/           the three files to copy
-.github/               PR template, checks, protection for main
+.github/               PR template, AI review
 ```
 
 ## Start a new project
@@ -29,11 +29,11 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 
    > Read `AGENTS.md` and start the project. The idea: ...
 
-   The AI asks a few questions, applies the GitHub settings, and opens a draft PR for the foundation and the first feature.
+   The AI asks a few questions, turns on squash merge, and opens a draft PR for the foundation and the first feature.
 
 3. **Approve one phase at a time.** Comment on what you want changed. When it is right, say "ok requirements", then "ok design", then "ok tasks".
 
-4. **Merge the PR** when the code is done and the checks are green. Now `main` has a first version that runs.
+4. **Merge the PR** when the code is done and the tests pass. Now `main` has a first version that runs.
 
 ## Build a feature
 
@@ -101,31 +101,20 @@ A `reminders` table with `noteId` and `dueAt`. The page checks for due reminders
 
 ## Add a rule
 
-Tell the AI: "Add a rule: ...". It goes into `.specs/rules/` and is checked in one of two ways:
-
-- **A regex can find it**, like "no emoji": a `<!-- forbid: REGEX -->` line in the rule file. The `sdd` check fails on the exact line, for free.
-- **It takes judgment**, like "logic is pure functions": the AI review reads the diff.
+Tell the AI: "Add a rule: ...". It goes into `.specs/rules/`, and the AI review checks every PR against it.
 
 Delete the rules that do not fit your project.
 
-## Checks
-
-| Check | What it looks at | Blocks a merge into `main` |
-| --- | --- | --- |
-| `sdd` | PR title and description, no code before `tasks.md`, no open box when the PR is ready, Markdown format, regex rules | Yes |
-| `check` | Lint and tests. Fails if there is code but these were not added | Yes |
-| `review` | Whether design matches requirements, tasks match design, code matches tasks and acceptance criteria, and all of it the rules | No. AI can be wrong, so you decide |
-
-GitHub protects `main` in public repos, or in private repos on a paid plan. In a free private repo the checks still run, but they do not block the merge button.
-
 ## Turn on AI review
 
-Without a secret, the AI review skips itself and stays green. To turn it on:
+On every push to a PR, Claude compares design with requirements, tasks with design, and code with tasks, acceptance criteria and rules, and writes what it finds in one comment. It never blocks a merge: AI can be wrong, so you decide. Nothing else checks the process.
+
+Without a secret it skips itself and the check stays green. To turn it on:
 
 1. Run `claude setup-token` on your computer. It needs a Claude plan, and each review counts toward the limits of that plan.
 2. Add the result as `CLAUDE_CODE_OAUTH_TOKEN` under Settings > Secrets and variables > Actions.
 
-It runs after every push to a PR, drafts included, so that each phase gets a review. Large PRs and frequent pushes cost more. In private repos it also uses your GitHub Actions minutes. To turn it off, delete the secret.
+It runs on drafts too, so that each phase gets a review, and skips PRs from forks. Large PRs and frequent pushes cost more. In private repos it also uses your GitHub Actions minutes. To turn it off, delete the secret.
 
 ## License
 

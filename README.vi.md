@@ -16,11 +16,11 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
    > Đọc `AGENTS.md` và khởi động dự án. Ý tưởng: ...
 
-   AI hỏi vài câu, cài đặt GitHub, rồi mở một PR draft cho `foundation` và tính năng đầu tiên.
+   AI hỏi vài câu, bật squash merge, rồi mở một PR draft cho `foundation` và tính năng đầu tiên.
 
 3. **Chốt từng phase.** Chưa ưng thì comment. Ưng thì nói "ok requirements", rồi "ok design", rồi "ok tasks".
 
-4. **Merge PR** khi code xong và các check xanh. `main` có bản chạy được đầu tiên.
+4. **Merge PR** khi code xong và test pass. `main` có bản chạy được đầu tiên.
 
 ## Build a feature
 
@@ -36,13 +36,13 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
 ## Add a rule
 
-Nói với AI: "Thêm nguyên tắc: ...". Luật nằm trong `.specs/rules/`. Luật tìm được bằng regex thì check `sdd` tự bắt; luật cần hiểu ngữ cảnh thì check `review` xét. Luật nào không hợp với dự án thì xóa.
+Nói với AI: "Thêm nguyên tắc: ...". Luật nằm trong `.specs/rules/`. AI review so mọi PR với các luật này. Luật nào không hợp với dự án thì xóa.
 
 ## Turn on AI review
 
-Chưa có secret thì check này tự bỏ qua. Để bật:
+Mỗi lần push, Claude so design với requirements, tasks với design, code với tasks, tiêu chí và luật, rồi ghi kết quả vào một comment. Nó không chặn merge, bạn là người quyết định. Chưa có secret thì check này tự bỏ qua. Để bật:
 
 1. Chạy `claude setup-token` trên máy. Cần có gói Claude, và mỗi lần review tính vào hạn mức của gói.
 2. Thêm kết quả vào Settings > Secrets and variables > Actions, với tên `CLAUDE_CODE_OAUTH_TOKEN`.
 
-Ví dụ spec và danh sách check nằm trong [README tiếng Anh](README.md).
+Ví dụ spec nằm trong [README tiếng Anh](README.md).

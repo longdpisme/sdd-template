@@ -10,8 +10,9 @@ AGENTS.md              luật làm việc cho AI và người (CLAUDE.md chỉ i
     requirements.md    cần gì, xong khi nào
     design.md          cách làm, quyết định và lý do
     tasks.md           việc phải làm
+  rules/               nguyên tắc chung, mỗi file một nhóm luật
   _template/           mẫu ba file để chép
-.github/               mẫu PR và issue, hai check, luật khóa main
+.github/               mẫu PR và issue, các check, luật khóa main
 ```
 
 ## Bắt đầu dự án mới
@@ -50,9 +51,30 @@ Khi chưa ưng:
 | Design, khi đã có code | Comment trên PR code. AI sửa spec trước, code sau, vẫn trong PR đó |
 | Cả hướng đi | Đóng PR spec. Chưa có code nào phải bỏ |
 
+## Thêm nguyên tắc
+
+Nói với AI: "Thêm nguyên tắc: ...". Luật được ghi vào `.specs/rules/`, và được kiểm tra theo một trong hai cách:
+
+- **Tìm được bằng regex**, như "không dùng emoji": thêm dòng `<!-- forbid: REGEX -->` vào file luật. Check `sdd` báo đỏ đúng dòng vi phạm, miễn phí.
+- **Cần hiểu ngữ cảnh**, như "logic là hàm thuần": check `ai-review` đọc diff và đánh giá.
+
+Template có sẵn vài luật. Luật nào không hợp với dự án thì xóa.
+
 ## Máy kiểm tra gì
 
-- **`sdd`**: mô tả PR có `Why`, PR `feat` có spec, mỗi spec đủ ba file và đủ mục, link không hỏng.
-- **`check`**: lint và test. PR đầu tiên có code mà chưa thêm chúng thì check này báo đỏ.
+| Check | Kiểm tra | Chặn merge |
+| --- | --- | --- |
+| `sdd` | Mô tả PR, spec đủ file và đủ mục, link, luật dạng regex | Có |
+| `check` | Lint và test. Có code mà chưa thêm chúng thì báo đỏ | Có |
+| `ai-review` | PR có phạm `.specs/rules/` hoặc lệch spec không | Không, vì AI có thể sai; bạn quyết định |
 
-GitHub chỉ khóa được `main` khi repo public hoặc có gói trả phí. Repo private miễn phí vẫn chạy đủ hai check, chỉ là không chặn nút merge.
+GitHub chỉ khóa được `main` khi repo public hoặc có gói trả phí. Repo private miễn phí vẫn chạy đủ các check, chỉ là không chặn nút merge.
+
+## Bật AI review
+
+Chưa có secret thì `ai-review` tự bỏ qua và vẫn xanh. Để bật, thêm **một** trong hai secret ở Settings > Secrets and variables > Actions:
+
+- `CLAUDE_CODE_OAUTH_TOKEN`: dùng gói Claude đang có. Chạy `claude setup-token` trên máy để lấy token. Mỗi lần review trừ vào hạn mức của gói.
+- `ANTHROPIC_API_KEY`: key từ [Claude Console](https://platform.claude.com), trả tiền theo lượng dùng.
+
+Workflow chạy lại sau mỗi lần push lên PR, trừ PR draft, nên PR lớn hoặc push nhiều lần thì tốn hơn. Repo private còn trừ vào số phút GitHub Actions. Muốn tắt thì xóa secret.

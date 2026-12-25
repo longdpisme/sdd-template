@@ -62,6 +62,7 @@ jobs:
           }
 
           for spec in .specs/*/; do
+            [ "$spec" != .specs/rules/ ] || continue
             need "${spec}requirements.md" 'Yêu cầu' 'Tiêu chí hoàn thành'
             need "${spec}design.md" 'Cách làm' 'Quyết định'
             need "${spec}tasks.md"
@@ -72,5 +73,30 @@ jobs:
             while read -r link; do
               [ -e "$(dirname "$file")/$link" ] || fail "$file" "link hỏng: $link"
             done < <(grep -oE '\]\([^)#[:space:]]+' "$file" | sed 's/^](//' | grep -vE '^[a-z]+:' || true)
+          done
+          exit "$failed"
+
+      # A rule file can hold lines like "<!-- forbid: REGEX -->" (PCRE, one per line).
+      - name: Rules that a pattern can check
+        if: ${{ !cancelled() }}
+        env:
+          LC_ALL: C.UTF-8
+        run: |
+          shopt -s nullglob
+          failed=0
+          for rules in .specs/rules/*.md; do
+            while IFS= read -r pattern; do
+              status=0
+              matches=$(git grep --cached -nIP -e "$pattern") || status=$?
+              if [ "$status" -gt 1 ]; then
+                echo "::error file=$rules::$rules: không chạy được regex: $pattern"
+                failed=1
+              fi
+              while IFS=: read -r file line _; do
+                [ -n "$file" ] || continue
+                echo "::error file=$file,line=$line::$file:$line phạm nguyên tắc trong $rules"
+                failed=1
+              done <<< "$matches"
+            done < <(sed -n 's/^<!-- forbid: \(.*\) -->$/\1/p' "$rules")
           done
           exit "$failed"

@@ -18,6 +18,8 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
    AI hỏi vài câu, bật squash merge, rồi mở một PR draft cho `foundation` và tính năng đầu tiên.
 
+   AI không có quyền đổi cài đặt repo thì bạn tự bật: vào Settings > General > Pull Requests, chỉ cho phép squash merging và chọn mặc định "Pull request title and description". Khi đó mô tả PR thành commit trên `main`.
+
 3. **Chốt từng phase.** Chưa ưng thì comment. Ưng thì nói "ok requirements", rồi "ok design", rồi "ok tasks".
 
 4. **Merge PR** khi code xong và test pass. `main` có bản chạy được đầu tiên.
@@ -28,9 +30,11 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 | --- | --- | --- |
 | 1 | "Tôi muốn ...", rồi trả lời câu hỏi | Hỏi chỗ còn thiếu, rồi mở PR draft có `requirements.md` |
 | 2 | Comment, hoặc "ok requirements" | Sửa lại, rồi thêm `design.md` |
-| 3 | Comment, hoặc "ok design" | Sửa lại, rồi thêm `tasks.md` |
+| 3 | Comment, hoặc "ok design" | Sửa lại, rồi thêm tasks vào mô tả PR |
 | 4 | Comment, hoặc "ok tasks" | Sửa lại, rồi viết code và test |
 | 5 | Tắt draft rồi merge PR | |
+
+Mô tả PR cho biết tính năng đang ở đâu: tóm tắt ngắn, rồi mỗi phase một dòng. Phase đã tick là phase bạn đã chốt.
 
 Đổi ý lúc nào cũng được: AI sửa file đó trước, rồi sửa các file sau nó, rồi sửa code. Lỗi và việc nhỏ cũng một PR, không cần spec. Không ưng cả hướng đi thì đóng PR, `main` không đổi.
 

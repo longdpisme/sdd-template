@@ -4,7 +4,7 @@ Rules for people and AI. Specs live in the hidden folder `.specs/`. Many search 
 
 - [.specs/foundation/](.specs/foundation/): what the project is, its stack and shared choices. **Read it before any work.**
 - [.specs/rules/](.specs/rules/): rules for every feature. **Read all of them before you write code or specs.**
-- `.specs/<feat>/`: one folder per feature, with `requirements.md` (what is needed, when it is done), `design.md` (how, decisions and reasons) and `tasks.md` (the work).
+- `.specs/<feat>/`: one folder per feature, with `requirements.md` (what is needed, when it is done) and `design.md` (how, decisions and reasons). The tasks live in the PR description, because nobody needs them after the merge.
 
 If [.specs/foundation/](.specs/foundation/) still has `[...]` blanks, the project has not started: do Start a new project first.
 
@@ -45,7 +45,10 @@ The user only has to describe the idea. The AI does the rest:
    ```
 
    The AI review needs a repository secret that only the user can add: `AI_REVIEW_TOKEN`, from `claude setup-token`. Mention it once and do not wait for it.
-4. In the code phase, do the tasks of `foundation` first, then those of the feature.
+4. Start the tasks with the ones of `foundation`, before those of the feature:
+   - Build the smallest app skeleton that runs.
+   - Add `.github/workflows/ci.yml`: lint, type check, tests and build on every PR.
+   - Fill in the Commands section of this file.
 
 ## Small changes
 
@@ -59,20 +62,20 @@ A new feature or a large change takes **one draft PR**, on the branch `feat/<fea
 | --- | --- | --- |
 | 1. Requirements | `requirements.md` | "ok requirements" |
 | 2. Design | `design.md`, which covers every requirement | "ok design" |
-| 3. Tasks | `tasks.md`, which covers the whole design | "ok tasks" |
+| 3. Tasks | A checklist under `tasks` in the PR description, which covers the whole design, in the order the work gets done | "ok tasks" |
 | 4. Code | Code and tests, which do every task and meet every criterion | The user merges |
 
 **Stop after each phase and wait for the user's approval**, in the chat or in a comment by the user on the PR. Silence, green checks and comments by others are not approval. The user may approve several phases at once.
 
 1. **Interview.** Before you write requirements, ask what a business analyst would: who needs it and why, the main flow, limits and numbers, what happens when things go wrong, what to leave out, and how to tell that it is done. Skip what the user, the specs or the code already answer. Ask at most 5 questions at once, each with the answer you suggest. Ask again only if the answers open something new. If a requirement is still unclear, ask; do not guess.
-2. **Write one phase.** Copy its file from [.specs/_template/](.specs/_template/) to `.specs/<feat>/`, fill it in, commit and push. Open the draft PR with the first one. Do not write files of later phases yet.
+2. **Write one phase.** Copy its file from [.specs/_template/](.specs/_template/) to `.specs/<feat>/`, fill it in, commit and push. Open the draft PR with the first one. Do not write later phases yet. When the user approves a phase, tick its line in the PR description: a ticked phase is an approved one.
 3. **Take feedback.** Fix the file that got it, then bring every later file in line, in the order requirements, design, tasks, code. A changed requirement or decision needs the user's approval again.
-4. **Write the code** after "ok tasks". Tick `[x]` in `tasks.md` as work is done, and in `requirements.md` once the test for that criterion passes. If the plan turns out wrong, change the spec first, then the code.
-5. **Finish.** When no box is open, CI is green and every finding of the AI review is fixed or answered, update the PR description and tell the user. The user marks the PR ready and merges it: one commit on `main` with spec and code.
+4. **Write the code** after "ok tasks". Tick each task in the PR description as it is done, and each criterion in `requirements.md` once the test for that criterion passes. If the plan turns out wrong, change the spec first, then the code.
+5. **Finish.** When every task and criterion is ticked, CI is green and every finding of the AI review is fixed or answered, tick `code`, get the PR description ready to be the commit (see Pull requests) and tell the user. The user marks the PR ready and merges it: one commit on `main` with spec and code.
 
 If a feature is too large to review in one PR, split it into smaller features, each with its own folder and PR.
 
-To change an existing feature, edit its spec in the same phases; do not add a folder. Delete the old `tasks.md` in the requirements phase, and write the new one in the tasks phase. A choice for the whole project goes in [foundation/design.md](.specs/foundation/design.md).
+To change an existing feature, edit its spec in the same phases; do not add a folder. Its PR gets its own checklist of phases. A choice for the whole project goes in [foundation/design.md](.specs/foundation/design.md).
 
 ## Pull requests
 
@@ -81,9 +84,23 @@ To change an existing feature, edit its spec in the same phases; do not add a fo
 - Branch: `<type>/<name>`, in short English words joined by hyphens, like `fix/past-due-time`. The type is `feat`, `fix`, `docs` or `chore`. A feature uses the name of its spec folder: `.specs/reminder/` is `feat/reminder`. A tool that names its own branches may keep them.
 - Title: what the PR does, in plain words, like "Order dishes from a table QR code". No `feat:` or `fix:` in front.
 - Label: exactly one of `feature` (color `0e8a16`), `fix` (`d73a4a`), `docs` (`0075ca`) and `chore` (`c5c5c5`). It carries the type of the change. Create a label only when a PR needs it and the repo does not have it: `gh api 'repos/{owner}/{repo}/labels' -f name=fix -f color=d73a4a`.
-- Description, as in the template: 1 to 3 sentences on what changes and why, then Changes, How to test and Not done. A feature links its spec folder in those sentences. If the PR solves an issue, add `Closes #12`. Not done lists what is missing or untested, so that the reviewer does not have to find out.
-- Link every file you mention, with its name as the text, as [markdown.md](.specs/rules/markdown.md) says: `[requirements.md](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder/requirements.md)`. When you finish, point the links at the last commit instead of the branch, because the branch is deleted after the merge.
-- PRs into `main` are squash merged, so the title and description become the commit. Update them before the merge.
+- Description: 1 to 3 sentences on what changes and why, and what is missing or untested. If the PR solves an issue, add `Closes #12`. Small work needs nothing more. A feature adds `---` and the phases:
+
+  ```markdown
+  Set a reminder for a note and get a browser notification.
+
+  ---
+
+  - [x] [requirements.md](...)
+  - [x] [design.md](...)
+  - [x] tasks
+    - [x] Add the table, and delete reminders together with their note.
+    - [ ] Add the form, with the check for past times.
+  - [ ] code
+  ```
+
+- Link every file you mention, with its name as the text, as [markdown.md](.specs/rules/markdown.md) says: `[requirements.md](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder/requirements.md)`. The branch in the link is the one of the PR, because `main` does not have the file yet.
+- PRs into `main` are squash merged, so the title and description become the commit. Before you say that a PR is done, bring them up to date, remove the tasks under `tasks` so that only the four phases stay, and point the links at `main`, because the branch is deleted after the merge.
 
 ## Commands
 

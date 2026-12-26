@@ -18,7 +18,7 @@
 
 ## Acceptance criteria
 
-- [ ] A fresh clone runs with the commands listed in `AGENTS.md`.
+- [ ] A fresh clone runs with the commands listed in [AGENTS.md](../../AGENTS.md).
 - [ ] GitHub runs lint, type check, tests and build on every PR.
 
 ## Open questions

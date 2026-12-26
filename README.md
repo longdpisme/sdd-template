@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.vi.md)
 
-A template for building software with AI, with git as the source of truth. You describe the idea and review pull requests; the AI writes the specs, code and tests. It holds no code, so it works with any language and any AI tool that reads `AGENTS.md`.
+A template for building software with AI, with git as the source of truth. You describe the idea and review pull requests; the AI writes the specs, code and tests. It holds no code, so it works with any language and any AI tool that reads [AGENTS.md](AGENTS.md).
 
 ```text
 AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
@@ -29,7 +29,7 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 
    > Read `AGENTS.md` and start the project. The idea: ...
 
-   The AI asks a few questions, turns on squash merge, and opens a draft PR for the foundation and the first feature.
+   The AI asks a few questions, turns on squash merge and creates the PR labels, and opens a draft PR for the foundation and the first feature.
 
 3. **Approve one phase at a time.** Comment on what you want changed. When it is right, say "ok requirements", then "ok design", then "ok tasks".
 
@@ -101,7 +101,7 @@ A `reminders` table with `noteId` and `dueAt`. The page checks for due reminders
 
 ## Add a rule
 
-Tell the AI: "Add a rule: ...". It goes into `.specs/rules/`, and the AI review checks every PR against it.
+Tell the AI: "Add a rule: ...". It goes into [.specs/rules/](.specs/rules/), and the AI review checks every PR against it.
 
 Delete the rules that do not fit your project.
 
@@ -112,7 +112,7 @@ On every push to a PR, Claude compares design with requirements, tasks with desi
 Without a secret it skips itself and the check stays green. To turn it on:
 
 1. Run `claude setup-token` on your computer. It needs a Claude plan, and each review counts toward the limits of that plan.
-2. Add the result as `CLAUDE_CODE_OAUTH_TOKEN` under Settings > Secrets and variables > Actions.
+2. Add the result as `AI_REVIEW_TOKEN` under Settings > Secrets and variables > Actions.
 
 It runs on drafts too, so that each phase gets a review, and skips PRs from forks. Large PRs and frequent pushes cost more. In private repos it also uses your GitHub Actions minutes. To turn it off, delete the secret.
 

@@ -29,7 +29,7 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 
    > Read `AGENTS.md` and start the project. The idea: ...
 
-   The AI asks a few questions, turns on squash merge and creates the PR labels, and opens a draft PR for the foundation and the first feature.
+   The AI asks a few questions, turns on squash merge and opens a draft PR for the foundation and the first feature.
 
 3. **Approve one phase at a time.** Comment on what you want changed. When it is right, say "ok requirements", then "ok design", then "ok tasks".
 

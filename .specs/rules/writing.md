@@ -1,4 +1,15 @@
-# Markdown rules
+# Writing rules
+
+## Language
+
+<!-- Set at project start to the language the user writes in. -->
+
+- Specs, README, issues and pull requests: English.
+- Code comments: English.
+- Always English, whatever the lines above say: names in code, file names, Markdown headers.
+- No emoji in the files of this repo.
+
+## Markdown
 
 - One `#` header per file. Never skip a header level.
 - Mark blanks to fill in with `[...]`. In a sample path inside backticks use `<...>`, as in `.specs/<feat>.md`.

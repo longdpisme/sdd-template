@@ -35,17 +35,13 @@ The user only has to describe the idea. The AI does the rest:
    - `.specs/<feat>/` for the first feature, the smallest one that is useful.
    - [language.md](.specs/rules/language.md) set to the language the user writes in, and without the rules that do not fit the project.
    - [README.md](README.md) rewritten for this project. Delete `README.vi.md` and the template's `LICENSE`.
-3. Make GitHub squash every PR into one commit, and create the labels, with the commands below. If one is refused, skip it and say so in one line.
+3. Make GitHub squash every PR into one commit. If the command is refused, skip it and say so in one line.
 
    ```sh
    gh api -X PATCH 'repos/{owner}/{repo}' \
      -F allow_merge_commit=false -F allow_rebase_merge=false \
      -F delete_branch_on_merge=true \
      -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
-   gh api 'repos/{owner}/{repo}/labels' -f name=feature -f color=0e8a16 -f description='New feature'
-   gh api 'repos/{owner}/{repo}/labels' -f name=fix -f color=d73a4a -f description='Bug fix'
-   gh api 'repos/{owner}/{repo}/labels' -f name=docs -f color=0075ca -f description='Docs or spec only'
-   gh api 'repos/{owner}/{repo}/labels' -f name=chore -f color=c5c5c5 -f description='Refactor, config, other'
    ```
 
    The AI review needs a repository secret that only the user can add: `AI_REVIEW_TOKEN`, from `claude setup-token`. Mention it once and do not wait for it.
@@ -84,9 +80,9 @@ To change an existing feature, edit its spec in the same phases; do not add a fo
 - One purpose per PR.
 - Branch: `<type>/<name>`, in short English words joined by hyphens, like `fix/past-due-time`. The type is `feat`, `fix`, `docs` or `chore`. A feature uses the name of its spec folder: `.specs/reminder/` is `feat/reminder`. A tool that names its own branches may keep them.
 - Title: what the PR does, in plain words, like "Order dishes from a table QR code". No `feat:` or `fix:` in front.
-- Label: exactly one of `feature`, `fix`, `docs` and `chore`. It carries the type of the change.
+- Label: exactly one of `feature` (color `0e8a16`), `fix` (`d73a4a`), `docs` (`0075ca`) and `chore` (`c5c5c5`). It carries the type of the change. Create a label only when a PR needs it and the repo does not have it: `gh api 'repos/{owner}/{repo}/labels' -f name=fix -f color=d73a4a`.
 - Description, as in the template: 1 to 3 sentences on what changes and why, then Changes, How to test and Not done. A feature links its spec folder in those sentences. If the PR solves an issue, add `Closes #12`. Not done lists what is missing or untested, so that the reviewer does not have to find out.
-- Link every file you mention, like `[requirements.md](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder/requirements.md)`. When you finish, point the links at the last commit instead of the branch, because the branch is deleted after the merge.
+- Link every file you mention, with its name as the text, as [markdown.md](.specs/rules/markdown.md) says: `[requirements.md](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder/requirements.md)`. When you finish, point the links at the last commit instead of the branch, because the branch is deleted after the merge.
 - PRs into `main` are squash merged, so the title and description become the commit. Update them before the merge.
 
 ## Commands

@@ -16,7 +16,7 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
    > Đọc `AGENTS.md` và khởi động dự án. Ý tưởng: ...
 
-   AI hỏi vài câu, bật squash merge và tạo label cho PR, rồi mở một PR draft cho `foundation` và tính năng đầu tiên.
+   AI hỏi vài câu, bật squash merge, rồi mở một PR draft cho `foundation` và tính năng đầu tiên.
 
 3. **Chốt từng phase.** Chưa ưng thì comment. Ưng thì nói "ok requirements", rồi "ok design", rồi "ok tasks".
 

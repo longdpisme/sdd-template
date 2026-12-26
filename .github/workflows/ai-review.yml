@@ -14,13 +14,13 @@ jobs:
       contents: read
       pull-requests: write
     env:
-      HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      HAS_TOKEN: ${{ secrets.AI_REVIEW_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: anthropics/claude-code-action@v1
         if: env.HAS_TOKEN == 'true'
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_code_oauth_token: ${{ secrets.AI_REVIEW_TOKEN }}
           github_token: ${{ github.token }}
           claude_args: --allowedTools "Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*)"
           prompt: |

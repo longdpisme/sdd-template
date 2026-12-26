@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Template để phát triển dự án cùng AI, lấy git làm nguồn sự thật. Bạn nói ý tưởng và duyệt PR; AI viết spec, code và test. Template không có code, nên dùng được với mọi ngôn ngữ và mọi AI đọc `AGENTS.md`. File trong template viết tiếng Anh, còn dự án của bạn sẽ theo ngôn ngữ bạn dùng khi nói ý tưởng.
+Template để phát triển dự án cùng AI, lấy git làm nguồn sự thật. Bạn nói ý tưởng và duyệt PR; AI viết spec, code và test. Template không có code, nên dùng được với mọi ngôn ngữ và mọi AI đọc [AGENTS.md](AGENTS.md). File trong template viết tiếng Anh, còn dự án của bạn sẽ theo ngôn ngữ bạn dùng khi nói ý tưởng.
 
 ## Start a new project
 
@@ -16,7 +16,7 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
    > Đọc `AGENTS.md` và khởi động dự án. Ý tưởng: ...
 
-   AI hỏi vài câu, bật squash merge, rồi mở một PR draft cho `foundation` và tính năng đầu tiên.
+   AI hỏi vài câu, bật squash merge và tạo label cho PR, rồi mở một PR draft cho `foundation` và tính năng đầu tiên.
 
 3. **Chốt từng phase.** Chưa ưng thì comment. Ưng thì nói "ok requirements", rồi "ok design", rồi "ok tasks".
 
@@ -36,13 +36,13 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
 ## Add a rule
 
-Nói với AI: "Thêm nguyên tắc: ...". Luật nằm trong `.specs/rules/`. AI review so mọi PR với các luật này. Luật nào không hợp với dự án thì xóa.
+Nói với AI: "Thêm nguyên tắc: ...". Luật nằm trong [.specs/rules/](.specs/rules/). AI review so mọi PR với các luật này. Luật nào không hợp với dự án thì xóa.
 
 ## Turn on AI review
 
 Mỗi lần push, Claude so design với requirements, tasks với design, code với tasks, tiêu chí và luật, rồi ghi kết quả vào một comment. Nó không chặn merge, bạn là người quyết định. Chưa có secret thì check này tự bỏ qua. Để bật:
 
 1. Chạy `claude setup-token` trên máy. Cần có gói Claude, và mỗi lần review tính vào hạn mức của gói.
-2. Thêm kết quả vào Settings > Secrets and variables > Actions, với tên `CLAUDE_CODE_OAUTH_TOKEN`.
+2. Thêm kết quả vào Settings > Secrets and variables > Actions, với tên `AI_REVIEW_TOKEN`.
 
 Ví dụ spec nằm trong [README tiếng Anh](README.md).

@@ -1,16 +1,14 @@
 # sdd-template
 
-[Tiếng Việt](README.vi.md)
-
-A template for building software with AI, with git as the source of truth. You describe the idea and review pull requests; the AI writes the specs, code and tests. It holds no code, so it works with any language and any AI tool that reads [AGENTS.md](AGENTS.md).
+A template for building software with AI, with git as the source of truth. You describe the idea and review pull requests; the AI writes the specs, code and tests. It holds no code, so it works with any language and any AI tool that reads [AGENTS.md](AGENTS.md). Claude Code does so from version 2.1.277.
 
 ```text
-AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
+AGENTS.md              how people and AI work here
 .specs/
   foundation.md        what the project is, its stack, shared choices
   <feat>.md            one file per feature: requirements, then design
   _template.md         the file to copy for a feature
-  rules/               rules for code, tests, security, language, Markdown
+  rules/               rules for code and for writing
 .github/               PR template, AI review
 ```
 

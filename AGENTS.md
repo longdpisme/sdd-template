@@ -33,8 +33,8 @@ The user only has to describe the idea. The AI does the rest:
 2. Open one draft PR and take it through the phases of Build a feature, for `foundation` and the first feature together. It contains:
    - [foundation.md](.specs/foundation.md), filled in. Translate the lines that are already there, such as the acceptance criteria, into the language of the project.
    - `.specs/<feat>.md` for the first feature, the smallest one that is useful.
-   - [language.md](.specs/rules/language.md) set to the language the user writes in, and without the rules that do not fit the project.
-   - [README.md](README.md) rewritten for this project. Delete `README.vi.md` and the template's `LICENSE`.
+   - [writing.md](.specs/rules/writing.md) set to the language the user writes in, and [.specs/rules/](.specs/rules/) without the rules that do not fit the project.
+   - [README.md](README.md) rewritten for this project. Delete the template's `LICENSE`.
 3. Make GitHub squash every PR into one commit. If the command is refused, skip it and say so in one line.
 
    ```sh
@@ -99,7 +99,7 @@ To change an existing feature, edit its spec in the same phases; do not add a fi
   - [ ] code
   ```
 
-- Link every file you mention, with its name as the text, as [markdown.md](.specs/rules/markdown.md) says: `[reminder.md#design](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder.md#design)`. The branch in the link is the one of the PR, because `main` does not have the file yet.
+- Link every file you mention, with its name as the text, as [writing.md](.specs/rules/writing.md) says: `[reminder.md#design](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder.md#design)`. The branch in the link is the one of the PR, because `main` does not have the file yet.
 - PRs into `main` are squash merged, so the title and description become the commit. Before you say that a PR is done, bring them up to date, remove the tasks under `tasks` so that only the four phases stay, and point the links at `main`, because the branch is deleted after the merge.
 
 ## Commands

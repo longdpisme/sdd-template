@@ -28,15 +28,15 @@ Template để phát triển dự án cùng AI, lấy git làm nguồn sự th�
 
 | Bước | Bạn làm | AI làm |
 | --- | --- | --- |
-| 1 | "Tôi muốn ...", rồi trả lời câu hỏi | Hỏi chỗ còn thiếu, rồi mở PR draft có `requirements.md` |
-| 2 | Comment, hoặc "ok requirements" | Sửa lại, rồi thêm `design.md` |
+| 1 | "Tôi muốn ...", rồi trả lời câu hỏi | Hỏi chỗ còn thiếu, rồi mở PR draft có requirements |
+| 2 | Comment, hoặc "ok requirements" | Sửa lại, rồi thêm design vào cùng file |
 | 3 | Comment, hoặc "ok design" | Sửa lại, rồi thêm tasks vào mô tả PR |
 | 4 | Comment, hoặc "ok tasks" | Sửa lại, rồi viết code và test |
 | 5 | Tắt draft rồi merge PR | |
 
-Mô tả PR cho biết tính năng đang ở đâu: tóm tắt ngắn, rồi mỗi phase một dòng. Phase đã tick là phase bạn đã chốt.
+Mỗi tính năng có một file `.specs/<feat>.md`, gồm requirements rồi design. Mô tả PR cho biết tính năng đang ở đâu: tóm tắt ngắn, rồi mỗi phase một dòng. Phase đã tick là phase bạn đã chốt.
 
-Đổi ý lúc nào cũng được: AI sửa file đó trước, rồi sửa các file sau nó, rồi sửa code. Lỗi và việc nhỏ cũng một PR, không cần spec. Không ưng cả hướng đi thì đóng PR, `main` không đổi.
+Đổi ý lúc nào cũng được: AI sửa phần đó trước, rồi sửa các phần sau nó, rồi sửa code. Lỗi và việc nhỏ cũng một PR, không cần spec. Không ưng cả hướng đi thì đóng PR, `main` không đổi.
 
 ## Add a rule
 

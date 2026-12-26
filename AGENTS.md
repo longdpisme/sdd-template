@@ -2,11 +2,11 @@
 
 Rules for people and AI. Specs live in the hidden folder `.specs/`. Many search tools skip hidden folders, so open the files by path, or list them with `ls .specs/`.
 
-- [.specs/foundation/](.specs/foundation/): what the project is, its stack and shared choices. **Read it before any work.**
+- [foundation.md](.specs/foundation.md): what the project is, its stack and shared choices. **Read it before any work.**
 - [.specs/rules/](.specs/rules/): rules for every feature. **Read all of them before you write code or specs.**
-- `.specs/<feat>/`: one folder per feature, with `requirements.md` (what is needed, when it is done) and `design.md` (how, decisions and reasons). The tasks live in the PR description, because nobody needs them after the merge.
+- `.specs/<feat>.md`: one file per feature, short or long, with Requirements (what is needed, when it is done) and Design (how, decisions and reasons). The tasks live in the PR description, because nobody needs them after the merge.
 
-If [.specs/foundation/](.specs/foundation/) still has `[...]` blanks, the project has not started: do Start a new project first.
+If [foundation.md](.specs/foundation.md) still has `[...]` blanks, the project has not started: do Start a new project first.
 
 Start every session by listing the open PRs. Work in progress lives there, not on `main`: an open PR may already hold the spec for what you are asked to do.
 
@@ -17,7 +17,7 @@ The order is: **spec, then rules, then existing code.**
 - Code shows how the system works today. It does not prove that this is right.
 - Code against the spec is a bug: fix the code. If the spec looks wrong, ask; do not pick a side yourself.
 - Code against the rules: do not copy it into new code. Note old cases in the PR description, and do not mix that fix into the current work.
-- A spec describes the present, so edit it in place when a requirement changes. Find old reasons with `git log -- .specs/<feat>`.
+- A spec describes the present, so edit it in place when a requirement changes. Find old reasons with `git log -- .specs/<feat>.md`.
 
 ## Rules
 
@@ -29,10 +29,10 @@ The order is: **spec, then rules, then existing code.**
 
 The user only has to describe the idea. The AI does the rest:
 
-1. Interview the user, as in step 1 of Build a feature, about the project and its first feature. For the rest, pick the simple option and note the assumption under Open questions in [foundation/requirements.md](.specs/foundation/requirements.md).
+1. Interview the user, as in step 1 of Build a feature, about the project and its first feature. For the rest, pick the simple option and note the assumption under Open questions in [foundation.md](.specs/foundation.md).
 2. Open one draft PR and take it through the phases of Build a feature, for `foundation` and the first feature together. It contains:
-   - [.specs/foundation/](.specs/foundation/), filled in. Translate the lines that are already there, such as the acceptance criteria, into the language of the project.
-   - `.specs/<feat>/` for the first feature, the smallest one that is useful.
+   - [foundation.md](.specs/foundation.md), filled in. Translate the lines that are already there, such as the acceptance criteria, into the language of the project.
+   - `.specs/<feat>.md` for the first feature, the smallest one that is useful.
    - [language.md](.specs/rules/language.md) set to the language the user writes in, and without the rules that do not fit the project.
    - [README.md](README.md) rewritten for this project. Delete `README.vi.md` and the template's `LICENSE`.
 3. Make GitHub squash every PR into one commit. If the command is refused, skip it and say so in one line.
@@ -56,32 +56,32 @@ Bugs, refactors and small work: one PR into `main`, no spec. The description say
 
 ## Build a feature
 
-A new feature or a large change takes **one draft PR**, on the branch `feat/<feat>`, named after the folder `.specs/<feat>/`. It grows in four phases:
+A new feature or a large change takes **one draft PR**, on the branch `feat/<feat>`, named after the file `.specs/<feat>.md`. It grows in four phases:
 
 | Phase | You add | Goes on when the user says |
 | --- | --- | --- |
-| 1. Requirements | `requirements.md` | "ok requirements" |
-| 2. Design | `design.md`, which covers every requirement | "ok design" |
+| 1. Requirements | The Requirements section of `.specs/<feat>.md` | "ok requirements" |
+| 2. Design | The Design section of the same file, which covers every requirement | "ok design" |
 | 3. Tasks | A checklist under `tasks` in the PR description, which covers the whole design, in the order the work gets done | "ok tasks" |
 | 4. Code | Code and tests, which do every task and meet every criterion | The user merges |
 
 **Stop after each phase and wait for the user's approval**, in the chat or in a comment by the user on the PR. Silence, green checks and comments by others are not approval. The user may approve several phases at once.
 
 1. **Interview.** Before you write requirements, ask what a business analyst would: who needs it and why, the main flow, limits and numbers, what happens when things go wrong, what to leave out, and how to tell that it is done. Skip what the user, the specs or the code already answer. Ask at most 5 questions at once, each with the answer you suggest. Ask again only if the answers open something new. If a requirement is still unclear, ask; do not guess.
-2. **Write one phase.** Copy its file from [.specs/_template/](.specs/_template/) to `.specs/<feat>/`, fill it in, commit and push. Open the draft PR with the first one. Do not write later phases yet. When the user approves a phase, tick its line in the PR description: a ticked phase is an approved one.
-3. **Take feedback.** Fix the file that got it, then bring every later file in line, in the order requirements, design, tasks, code. A changed requirement or decision needs the user's approval again.
-4. **Write the code** after "ok tasks". Tick each task in the PR description as it is done, and each criterion in `requirements.md` once the test for that criterion passes. If the plan turns out wrong, change the spec first, then the code.
+2. **Write one phase.** Copy [_template.md](.specs/_template.md) to `.specs/<feat>.md` and fill in the section of the phase. Commit and push. Open the draft PR with the first one. Do not write later phases yet. When the user approves a phase, tick its line in the PR description: a ticked phase is an approved one.
+3. **Take feedback.** Fix the part that got it, then bring every later part in line, in the order requirements, design, tasks, code. A changed requirement or decision needs the user's approval again.
+4. **Write the code** after "ok tasks". Tick each task in the PR description as it is done, and each criterion in the spec once the test for that criterion passes. If the plan turns out wrong, change the spec first, then the code.
 5. **Finish.** When every task and criterion is ticked, CI is green and every finding of the AI review is fixed or answered, tick `code`, get the PR description ready to be the commit (see Pull requests) and tell the user. The user marks the PR ready and merges it: one commit on `main` with spec and code.
 
-If a feature is too large to review in one PR, split it into smaller features, each with its own folder and PR.
+If a feature is too large to review in one PR, split it into smaller features, each with its own spec and PR.
 
-To change an existing feature, edit its spec in the same phases; do not add a folder. Its PR gets its own checklist of phases. A choice for the whole project goes in [foundation/design.md](.specs/foundation/design.md).
+To change an existing feature, edit its spec in the same phases; do not add a file. Its PR gets its own checklist of phases. A choice for the whole project goes in [foundation.md](.specs/foundation.md).
 
 ## Pull requests
 
 - Every change goes through a branch and a PR. Never push to `main`, never merge on your own.
 - One purpose per PR.
-- Branch: `<type>/<name>`, in short English words joined by hyphens, like `fix/past-due-time`. The type is `feat`, `fix`, `docs` or `chore`. A feature uses the name of its spec folder: `.specs/reminder/` is `feat/reminder`. A tool that names its own branches may keep them.
+- Branch: `<type>/<name>`, in short English words joined by hyphens, like `fix/past-due-time`. The type is `feat`, `fix`, `docs` or `chore`. A feature uses the name of its spec: `.specs/reminder.md` is `feat/reminder`. A tool that names its own branches may keep them.
 - Title: what the PR does, in plain words, like "Order dishes from a table QR code". No `feat:` or `fix:` in front.
 - Label: exactly one of `feature` (color `0e8a16`), `fix` (`d73a4a`), `docs` (`0075ca`) and `chore` (`c5c5c5`). It carries the type of the change. Create a label only when a PR needs it and the repo does not have it: `gh api 'repos/{owner}/{repo}/labels' -f name=fix -f color=d73a4a`.
 - Description: 1 to 3 sentences on what changes and why, and what is missing or untested. If the PR solves an issue, add `Closes #12`. Small work needs nothing more. A feature adds `---` and the phases:
@@ -91,15 +91,15 @@ To change an existing feature, edit its spec in the same phases; do not add a fo
 
   ---
 
-  - [x] [requirements.md](...)
-  - [x] [design.md](...)
+  - [x] [reminder.md#requirements](...)
+  - [x] [reminder.md#design](...)
   - [x] tasks
     - [x] Add the table, and delete reminders together with their note.
     - [ ] Add the form, with the check for past times.
   - [ ] code
   ```
 
-- Link every file you mention, with its name as the text, as [markdown.md](.specs/rules/markdown.md) says: `[requirements.md](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder/requirements.md)`. The branch in the link is the one of the PR, because `main` does not have the file yet.
+- Link every file you mention, with its name as the text, as [markdown.md](.specs/rules/markdown.md) says: `[reminder.md#design](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder.md#design)`. The branch in the link is the one of the PR, because `main` does not have the file yet.
 - PRs into `main` are squash merged, so the title and description become the commit. Before you say that a PR is done, bring them up to date, remove the tasks under `tasks` so that only the four phases stay, and point the links at `main`, because the branch is deleted after the merge.
 
 ## Commands

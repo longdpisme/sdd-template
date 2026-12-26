@@ -26,11 +26,11 @@ jobs:
           prompt: |
             Review PR #${{ github.event.pull_request.number }} of ${{ github.repository }}. The
             code is checked out. Read the PR with `gh pr view` and `gh pr diff`, then AGENTS.md,
-            .specs/rules/, .specs/foundation/ and the specs the PR names or changes.
+            .specs/rules/, .specs/foundation.md and the specs the PR names or changes.
 
             Report only what you are sure of:
-            - design.md misses or contradicts requirements.md, or the tasks in the PR
-              description miss or go beyond design.md. A missing later phase has not started.
+            - In a spec, Design misses or contradicts Requirements, or the tasks in the PR
+              description miss or go beyond Design. A missing later phase has not started.
             - There is code for a feature before its tasks, or code that does not match the
               tasks, the design or the acceptance criteria.
             - A task or criterion is ticked without matching code or test. A ticked phase

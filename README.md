@@ -7,12 +7,10 @@ A template for building software with AI, with git as the source of truth. You d
 ```text
 AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 .specs/
-  foundation/          what the project is, its stack, shared choices
+  foundation.md        what the project is, its stack, shared choices
+  <feat>.md            one file per feature: requirements, then design
+  _template.md         the file to copy for a feature
   rules/               rules for code, tests, security, language, Markdown
-  <feat>/              one folder per feature
-    requirements.md    what is needed, when it is done
-    design.md          how, decisions and reasons
-  _template/           the two files to copy
 .github/               PR template, AI review
 ```
 
@@ -42,20 +40,20 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 flowchart LR
   subgraph pr["One draft PR, feat/reminder"]
     direction LR
-    r["requirements.md"] -- "ok requirements" --> d["design.md"] -- "ok design" --> t["tasks in the PR"] -- "ok tasks" --> c["code, tests"]
+    r["requirements"] -- "ok requirements" --> d["design"] -- "ok design" --> t["tasks in the PR"] -- "ok tasks" --> c["code, tests"]
   end
   c -- "you merge" --> main["main"]
 ```
 
 | Step | You | The AI |
 | --- | --- | --- |
-| 1 | "I want ...", then answer the questions | Asks what is missing, then opens a draft PR with `requirements.md` |
-| 2 | Comment, or "ok requirements" | Revises it, then adds `design.md` |
+| 1 | "I want ...", then answer the questions | Asks what is missing, then opens a draft PR with the requirements |
+| 2 | Comment, or "ok requirements" | Revises it, then adds the design to the same file |
 | 3 | Comment, or "ok design" | Revises it, then adds the tasks to the PR description |
 | 4 | Comment, or "ok tasks" | Revises it, then writes the code and tests |
 | 5 | Mark the PR ready and merge it | |
 
-Change your mind at any point: the AI fixes that file first, then every file after it, then the code.
+Change your mind at any point: the AI fixes that part first, then every part after it, then the code.
 
 The PR description shows where the feature stands: a short summary, then one line per phase. A ticked phase is one you approved.
 
@@ -65,44 +63,48 @@ Bugs and small work take one PR and no spec.
 
 ## Example spec
 
-A small feature, `.specs/reminder/`, shortened to one block. The tasks are in the PR description:
+A small feature, `.specs/reminder.md`:
 
 ```markdown
-# Requirements
+# Reminder
 
-## In scope
+## Requirements
+
+### In scope
 
 - Set a reminder for a note, at a date and time in the future.
 - Get one browser notification at that time.
 
-## Out of scope
+### Out of scope
 
 - Repeating reminders, email.
 
-## Acceptance criteria
+### Acceptance criteria
 
 - [ ] When the time comes, then one notification with the note's title appears.
 - [ ] When the chosen time is in the past, then the form shows an error and saves nothing.
 - [ ] When the note is deleted, then its reminder never fires.
 
-# Design
+## Design
 
-## Approach
+### Approach
 
 A `reminders` table with `noteId` and `dueAt`. The page checks for due reminders every 30 seconds.
 
-## Decisions
+### Decisions
 
 - **Check while the page is open.** Why: no push server to run. Rejected: Web Push, which needs keys and a service worker for a feature nobody has tried yet.
 ```
+
+The description of its PR, once the design is approved:
 
 ```markdown
 Set a reminder for a note and get a browser notification.
 
 ---
 
-- [x] [requirements.md](...)
-- [x] [design.md](...)
+- [x] [reminder.md#requirements](...)
+- [x] [reminder.md#design](...)
 - [ ] tasks
   - [ ] Add the table, and delete reminders together with their note.
   - [ ] Add the form, with the check for past times.

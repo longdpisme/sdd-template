@@ -1,10 +1,9 @@
-<!-- What this changes and why, in 1 to 3 sentences. A feature links its spec. -->
+<!-- What this changes and why, in 1 to 3 sentences. Small work: delete the rest. -->
 
-## Changes
+---
 
-- [ ]
-
-## How to test
-
-## Not done
-
+- [ ] [feature.md#requirements](...)
+- [ ] [feature.md#design](...)
+- [ ] tasks
+  - [ ]
+- [ ] code

@@ -20,14 +20,54 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
    gh repo create my-project --private --clone --template longdpisme/sdd-template
    ```
 
-2. **Set up the repo, before the first merge.** The AI tries the first two for you, but often may not change settings.
+2. **Set up the repo, before the first merge.** Run these on your own computer, in bash or zsh, with [gh](https://cli.github.com) signed in as an admin of the repo. An AI in the cloud often may not change settings.
 
-   - [ ] Settings > General > Pull Requests: allow only squash merging, with "Pull request title and description" as the default message. The PR description then becomes the commit on `main`.
-   - [ ] In the same place: turn on "Automatically delete head branches".
-   - [ ] Settings > Rules > Rulesets: add a branch ruleset for the default branch, set it to Active, and turn on "Require a pull request before merging". Leave the approvals at 0 if you work alone, because you cannot approve your own PR. Private repos need a paid GitHub plan for this.
+   ```sh
+   R=your-name/my-project
+   ```
+
+   - [ ] Allow only squash merging, with the PR title and description as the commit on `main`.
+
+     ```sh
+     gh api -X PATCH "repos/$R" \
+       -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
+       -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
+     ```
+
+   - [ ] Delete a branch after its merge.
+
+     ```sh
+     gh api -X PATCH "repos/$R" -F delete_branch_on_merge=true
+     ```
+
+   - [ ] Let changes reach `main` only through a PR. Private repos need a paid GitHub plan for this. It asks for 0 approvals, because you cannot approve your own PR.
+
+     ```sh
+     gh api -X POST "repos/$R/rulesets" --input - <<'EOF'
+     {
+       "name": "main",
+       "target": "branch",
+       "enforcement": "active",
+       "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+       "rules": [
+         {
+           "type": "pull_request",
+           "parameters": {
+             "required_approving_review_count": 0,
+             "dismiss_stale_reviews_on_push": false,
+             "require_code_owner_review": false,
+             "require_last_push_approval": false,
+             "required_review_thread_resolution": false
+           }
+         }
+       ]
+     }
+     EOF
+     ```
+
    - [ ] Optional: [turn on the AI review](#turn-on-the-ai).
 
-   After the first PR has run its checks, add them to the ruleset, as in [Checks on GitHub](#checks-on-github).
+   You find the same settings on GitHub under Settings > General > Pull Requests and Settings > Rules > Rulesets. After the first PR has run its checks, add them to the ruleset, as in [Checks on GitHub](#checks-on-github).
 
 3. **Open your AI tool in the repo and describe the idea**, in your own language:
 

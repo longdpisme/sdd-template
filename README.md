@@ -20,17 +20,24 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
    gh repo create my-project --private --clone --template longdpisme/sdd-template
    ```
 
-2. **Open your AI tool in the repo and describe the idea**, in your own language:
+2. **Set up the repo, before the first merge.** The AI tries the first two for you, but often may not change settings.
+
+   - [ ] Settings > General > Pull Requests: allow only squash merging, with "Pull request title and description" as the default message. The PR description then becomes the commit on `main`.
+   - [ ] In the same place: turn on "Automatically delete head branches".
+   - [ ] Settings > Rules > Rulesets: add a branch ruleset for the default branch, set it to Active, and turn on "Require a pull request before merging". Leave the approvals at 0 if you work alone, because you cannot approve your own PR. Private repos need a paid GitHub plan for this.
+   - [ ] Optional: [turn on the AI review](#turn-on-the-ai).
+
+   After the first PR has run its checks, add them to the ruleset, as in [Checks on GitHub](#checks-on-github).
+
+3. **Open your AI tool in the repo and describe the idea**, in your own language:
 
    > Read `AGENTS.md` and start the project. The idea: ...
 
-   The AI asks a few questions, turns on squash merge and opens a draft PR for the foundation and the first feature.
+   The AI asks a few questions and opens a draft PR for the foundation and the first feature.
 
-   If the AI may not change the repo settings, turn on squash merge yourself: under Settings > General > Pull Requests, allow only squash merging and pick "Pull request title and description" as the default message. The PR description then becomes the commit on `main`.
+4. **Approve one phase at a time.** Comment on what you want changed. When it is right, say "ok requirements", then "ok design", then "ok tasks".
 
-3. **Approve one phase at a time.** Comment on what you want changed. When it is right, say "ok requirements", then "ok design", then "ok tasks".
-
-4. **Merge the PR** when the code is done and the tests pass. Now `main` has a first version that runs.
+5. **Merge the PR** when the code is done and the tests pass. Now `main` has a first version that runs.
 
 ## Build a feature
 
@@ -58,6 +65,10 @@ The PR description shows where the feature stands: a short summary, then one lin
 `main` gets spec and code in one commit, so it never holds a spec that was not built. If you drop the idea, close the PR and `main` stays as it was.
 
 Bugs and small work take one PR and no spec.
+
+## Several repos
+
+Server and web in separate repos? Make each one from this template, and tell the AI which repo leads: the one with the data and the business rules. A feature then takes one PR per repo, and you merge the lead repo first. The rules are in [AGENTS.md#several-repos](AGENTS.md#several-repos).
 
 ## Example spec
 
@@ -126,11 +137,11 @@ Delete the rules that do not fit your project.
 
 The AI review never blocks a merge: AI can be wrong, so you decide. It runs on each push, not when only the PR description changes, so it sees new tasks at the next push.
 
-To block a merge on the checks that are always right, add a ruleset for `main` under Settings > Rules > Rulesets, turn on "Require status checks to pass", and pick `links` and the job of the project's own `ci.yml`. Do not pick `review`.
+To block a merge on the checks that are always right, open the ruleset for `main` under Settings > Rules > Rulesets, turn on "Require status checks to pass", and pick `links` and the job of the project's own `ci.yml`. Do not pick `review`.
 
 ### Turn on the AI
 
-Without a secret, the review skips itself and stays green, and a release gets GitHub's own list of PRs. To turn the AI on:
+Without a secret, `review` shows as skipped, not as passed, and a release gets GitHub's own list of PRs. To turn the AI on:
 
 1. Run `claude setup-token` on your computer. It needs a Claude plan, and each run counts toward the limits of that plan.
 2. Add the result as `AI_REVIEW_TOKEN` under Settings > Secrets and variables > Actions.

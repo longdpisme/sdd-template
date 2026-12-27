@@ -6,7 +6,7 @@ Rules for people and AI. Specs live in the hidden folder `.specs/`. Many search 
 - [.specs/rules/](.specs/rules/): rules for every feature. **Read all of them before you write code or specs.**
 - `.specs/<feat>.md`: one file per feature, short or long, with Requirements (what is needed, when it is done) and Design (how, decisions and reasons). The tasks live in the PR description, because nobody needs them after the merge.
 
-If [foundation.md](.specs/foundation.md) still has `[...]` blanks, the project has not started: do Start a new project first.
+If [foundation.md](.specs/foundation.md) still has `[...]` blanks, the project has not started: do [Start a new project](#start-a-new-project) first.
 
 Start every session by listing the open PRs. Work in progress lives there, not on `main`: an open PR may already hold the spec for what you are asked to do.
 
@@ -29,8 +29,8 @@ The order is: **spec, then rules, then existing code.**
 
 The user only has to describe the idea. The AI does the rest:
 
-1. Interview the user, as in step 1 of Build a feature, about the project and its first feature. Ask too whether it lives in one repo or several, and suggest one. For several, follow [AGENTS.md#several-repos](#several-repos). For the rest, pick the simple option and note the assumption under Open questions in [foundation.md](.specs/foundation.md).
-2. Open one draft PR and take it through the phases of Build a feature, for `foundation` and the first feature together. It contains:
+1. Interview the user, as in step 1 of [Build a feature](#build-a-feature), about the project and its first feature. Ask too whether it lives in one repo or several, and suggest one. For several, follow [Several repos](#several-repos). For the rest, pick the simple option and note the assumption under Open questions in [foundation.md](.specs/foundation.md).
+2. Open one draft PR and take it through the phases of [Build a feature](#build-a-feature), for `foundation` and the first feature together. It contains:
    - [foundation.md](.specs/foundation.md), filled in. Translate the lines that are already there, such as the acceptance criteria, into the language of the project.
    - `.specs/<feat>.md` for the first feature, the smallest one that is useful.
    - [writing.md](.specs/rules/writing.md) set to the language the user writes in, and [.specs/rules/](.specs/rules/) without the rules that do not fit the project.
@@ -39,7 +39,7 @@ The user only has to describe the idea. The AI does the rest:
 4. Start the tasks with the ones of `foundation`, before those of the feature:
    - Build the smallest app skeleton that runs.
    - Add `.github/workflows/ci.yml`: lint, type check, tests and build on every PR.
-   - Fill in the Commands section of this file.
+   - Fill in [Commands](#commands).
 5. As the last task, delete this section, and the line near the top of this file that sends readers here. Nobody needs them again.
 
 ## Small changes
@@ -63,7 +63,7 @@ A new feature or a large change takes **one draft PR**, on the branch `feat/<fea
 2. **Write one phase.** Copy [_template.md](.specs/_template.md) to `.specs/<feat>.md` and fill in the section of the phase. Commit and push. Open the draft PR with the first one. Do not write later phases yet. When the user approves a phase, tick its line in the PR description: a ticked phase is an approved one.
 3. **Take feedback.** Fix the part that got it, then bring every later part in line, in the order requirements, design, tasks, code. A changed requirement or decision needs the user's approval again.
 4. **Write the code** after "ok tasks". Tick each task in the PR description as it is done, and each criterion in the spec once the test for that criterion passes. If the plan turns out wrong, change the spec first, then the code.
-5. **Finish.** When every task and criterion is ticked, CI is green and every finding of the AI review is fixed or answered, tick `code`, get the PR description ready to be the commit (see Pull requests) and tell the user. The user marks the PR ready and merges it: one commit on `main` with spec and code.
+5. **Finish.** When every task and criterion is ticked, CI is green and every finding of the AI review is fixed or answered, tick `code`, get the PR description ready to be the commit (see [Pull requests](#pull-requests)) and tell the user. The user marks the PR ready and merges it: one commit on `main` with spec and code.
 
 If a feature is too large to review in one PR, split it into smaller features, each with its own spec and PR.
 

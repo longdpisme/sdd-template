@@ -35,7 +35,7 @@ The user only has to describe the idea. The AI does the rest:
    - `.specs/<feat>.md` for the first feature, the smallest one that is useful.
    - [writing.md](.specs/rules/writing.md) set to the language the user writes in, and [.specs/rules/](.specs/rules/) without the rules that do not fit the project.
    - [README.md](README.md) rewritten for this project. Delete the template's `LICENSE`.
-3. Make GitHub squash every PR into one commit. If the command is refused, skip it and say so in one line.
+3. Make GitHub squash every PR into one commit. If the command is refused, ask the user to set it by hand before the first merge, under Settings > General > Pull Requests: only squash merging, with "Pull request title and description" as the default message, and "Automatically delete head branches".
 
    ```sh
    gh api -X PATCH 'repos/{owner}/{repo}' \
@@ -76,6 +76,16 @@ A new feature or a large change takes **one draft PR**, on the branch `feat/<fea
 If a feature is too large to review in one PR, split it into smaller features, each with its own spec and PR.
 
 To change an existing feature, edit its spec in the same phases; do not add a file. Its PR gets its own checklist of phases. A choice for the whole project goes in [foundation.md](.specs/foundation.md).
+
+## Several repos
+
+When a project is split into repos, such as a server and a web app:
+
+- **One repo leads**, the one with the data and the business rules. Its `foundation.md` holds the scope of the whole project. The `foundation.md` of every other repo links to it. When specs of two repos disagree, the lead repo wins.
+- The spec of a feature has the same file name in every repo that the feature touches. The lead repo holds the business rules and the API. The others link to that spec and add only their own part, such as screens. They do not repeat a rule.
+- A feature takes one draft PR per repo, all on the same branch name, `feat/<feat>`. Each description links the other PRs. Write each phase in the lead repo first. One "ok design" covers all the PRs, unless the user names one.
+- **The lead repo merges first**, once every PR of the feature is done. So its change must work with what the other repos have on `main`: add first, and remove the old part in a later PR. Then the others point their links at its `main` and merge.
+- Links to another repo are full URLs. The link check does not cover them, so open them yourself before you say that a PR is done.
 
 ## Pull requests
 

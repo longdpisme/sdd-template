@@ -7,18 +7,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  token:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      found: ${{ secrets.AI_REVIEW_TOKEN != '' }}
+    steps:
+      - run: echo "AI_REVIEW_TOKEN found = ${{ secrets.AI_REVIEW_TOKEN != '' }}"
+
   review:
+    needs: token
+    if: needs.token.outputs.found == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: write
-    env:
-      HAS_TOKEN: ${{ secrets.AI_REVIEW_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: anthropics/claude-code-action@v1
-        if: env.HAS_TOKEN == 'true'
         with:
           claude_code_oauth_token: ${{ secrets.AI_REVIEW_TOKEN }}
           github_token: ${{ github.token }}

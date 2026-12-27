@@ -29,26 +29,18 @@ The order is: **spec, then rules, then existing code.**
 
 The user only has to describe the idea. The AI does the rest:
 
-1. Interview the user, as in step 1 of Build a feature, about the project and its first feature. For the rest, pick the simple option and note the assumption under Open questions in [foundation.md](.specs/foundation.md).
+1. Interview the user, as in step 1 of Build a feature, about the project and its first feature. Ask too whether it lives in one repo or several, and suggest one. For several, follow [AGENTS.md#several-repos](#several-repos). For the rest, pick the simple option and note the assumption under Open questions in [foundation.md](.specs/foundation.md).
 2. Open one draft PR and take it through the phases of Build a feature, for `foundation` and the first feature together. It contains:
    - [foundation.md](.specs/foundation.md), filled in. Translate the lines that are already there, such as the acceptance criteria, into the language of the project.
    - `.specs/<feat>.md` for the first feature, the smallest one that is useful.
    - [writing.md](.specs/rules/writing.md) set to the language the user writes in, and [.specs/rules/](.specs/rules/) without the rules that do not fit the project.
    - [README.md](README.md) rewritten for this project. Delete the template's `LICENSE`.
-3. Make GitHub squash every PR into one commit. If the command is refused, ask the user to set it by hand before the first merge, under Settings > General > Pull Requests: only squash merging, with "Pull request title and description" as the default message, and "Automatically delete head branches".
-
-   ```sh
-   gh api -X PATCH 'repos/{owner}/{repo}' \
-     -F allow_merge_commit=false -F allow_rebase_merge=false \
-     -F delete_branch_on_merge=true \
-     -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
-   ```
-
-   The AI review needs a repository secret that only the user can add: `AI_REVIEW_TOKEN`, from `claude setup-token`. Mention it once and do not wait for it.
+3. Before the first merge, remind the user once of the settings that only they can make: squash merging only, deleting merged branches, a ruleset for `main`, and the optional `AI_REVIEW_TOKEN`. Link the [setup checklist](https://github.com/longdpisme/sdd-template#start-a-new-project) of the template, because the README of this project no longer has it. Do not wait for the answer.
 4. Start the tasks with the ones of `foundation`, before those of the feature:
    - Build the smallest app skeleton that runs.
    - Add `.github/workflows/ci.yml`: lint, type check, tests and build on every PR.
    - Fill in the Commands section of this file.
+5. As the last task, delete this section, and the line near the top of this file that sends readers here. Nobody needs them again.
 
 ## Small changes
 

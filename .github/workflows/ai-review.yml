@@ -26,11 +26,16 @@ jobs:
           prompt: |
             Review PR #${{ github.event.pull_request.number }} of ${{ github.repository }}. The
             code is checked out. Read the PR with `gh pr view` and `gh pr diff`, then AGENTS.md,
-            .specs/rules/, .specs/foundation.md and the specs the PR names or changes.
+            .specs/rules/, .specs/foundation.md, the specs the PR names or changes, and every
+            other spec in .specs/ that the feature touches.
 
             Report only what you are sure of:
             - In a spec, Design misses or contradicts Requirements, or the tasks in the PR
               description miss or go beyond Design. A missing later phase has not started.
+            - A spec has a hole: a case, limit or failure that it does not cover and that
+              would change what gets built.
+            - A decision has a cost or risk that the spec does not mention.
+            - A spec contradicts foundation.md or another spec. Name both places.
             - There is code for a feature before its tasks, or code that does not match the
               tasks, the design or the acceptance criteria.
             - A task or criterion is ticked without matching code or test. A ticked phase

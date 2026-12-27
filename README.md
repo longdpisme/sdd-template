@@ -9,7 +9,7 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
   <feat>.md            one file per feature: requirements, then design
   _template.md         the file to copy for a feature
   rules/               rules for code and for writing
-.github/               PR template, AI review
+.github/               PR template, AI review, link check, release notes
 ```
 
 ## Start a new project
@@ -116,16 +116,26 @@ Tell the AI: "Add a rule: ...". It goes into [.specs/rules/](.specs/rules/), and
 
 Delete the rules that do not fit your project.
 
-## Turn on AI review
+## Checks on GitHub
 
-On every push to a PR, Claude compares design with requirements, tasks with design, and code with tasks, acceptance criteria and rules, and writes what it finds in one comment. It never blocks a merge: AI can be wrong, so you decide. Nothing else checks the process.
+| When | What runs | Uses AI |
+| --- | --- | --- |
+| On a PR, draft or ready | [ai-review.yml](.github/workflows/ai-review.yml): looks for holes, unspoken costs and conflicts between specs, compares code with spec and tasks, and writes one comment | Yes |
+| On a PR and on `main` | [links.yml](.github/workflows/links.yml): finds broken links between the files of the repo | No |
+| On a tag like `v1.2.0` | [release-notes.yml](.github/workflows/release-notes.yml): writes a release from the commits since the last tag. Notes you wrote yourself stay | Yes |
 
-Without a secret it skips itself and the check stays green. To turn it on:
+The AI review never blocks a merge: AI can be wrong, so you decide. It runs on each push, not when only the PR description changes, so it sees new tasks at the next push.
 
-1. Run `claude setup-token` on your computer. It needs a Claude plan, and each review counts toward the limits of that plan.
+To block a merge on the checks that are always right, add a ruleset for `main` under Settings > Rules > Rulesets, turn on "Require status checks to pass", and pick `links` and the job of the project's own `ci.yml`. Do not pick `review`.
+
+### Turn on the AI
+
+Without a secret, the review skips itself and stays green, and a release gets GitHub's own list of PRs. To turn the AI on:
+
+1. Run `claude setup-token` on your computer. It needs a Claude plan, and each run counts toward the limits of that plan.
 2. Add the result as `AI_REVIEW_TOKEN` under Settings > Secrets and variables > Actions.
 
-It runs on drafts too, so that each phase gets a review, and skips PRs from forks. Large PRs and frequent pushes cost more. In private repos it also uses your GitHub Actions minutes. To turn it off, delete the secret.
+The AI review skips PRs from forks. Large PRs and frequent pushes cost more. In private repos the checks also use your GitHub Actions minutes. To turn the AI off, delete the secret.
 
 ## License
 

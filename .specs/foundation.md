@@ -22,7 +22,8 @@
 
 <!-- No code? Replace these two. -->
 
-- [ ] A fresh clone runs with the commands listed in [AGENTS.md#commands](../AGENTS.md#commands).
+- [ ] A fresh clone runs with the commands listed in
+  [AGENTS.md#commands](../AGENTS.md#commands).
 - [ ] GitHub runs lint, type check, tests and build on every PR.
 
 ### Open questions
@@ -33,10 +34,13 @@
 
 ### Approach
 
-[Parts of the product, how they fit together. Code: where they run, where the data lives.]
+[Parts of the product, how they fit together. Code: where they run, where the
+data lives.]
 
 ### Decisions
 
-<!-- Choices for the whole project. A choice for one feature goes in its own spec. -->
+<!-- Choices for the whole project. A choice for one feature goes in its own
+     spec. -->
 
-- **[Format, tools, style, or language, framework and hosting].** Why: [reason]. Rejected: [alternative, and why].
+- **[Format, tools, style, or language, framework and hosting].** Why: [reason].
+  Rejected: [alternative, and why].

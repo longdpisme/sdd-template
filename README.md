@@ -104,8 +104,8 @@ Set a reminder for a note and get a browser notification.
 
 ---
 
-- [x] [reminder.md#requirements](...)
-- [x] [reminder.md#design](...)
+- [x] [requirements](...)
+- [x] [design](...)
 - [ ] tasks
   - [ ] Add the table, and delete reminders together with their note.
   - [ ] Add the form, with the check for past times.

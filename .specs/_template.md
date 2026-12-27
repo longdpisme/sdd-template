@@ -1,6 +1,6 @@
 # [Feature]
 
-<!-- Copy to .specs/<feat>.md. Leave out Solution until the goals are approved. Keep it short: a few minutes to review. -->
+<!-- Copy to .specs/<feat>.md. No Solution until the goals are approved. Short: a few minutes to review. -->
 
 ## Goals
 
@@ -14,7 +14,7 @@
 
 ### Acceptance criteria
 
-<!-- One check per line, that anyone can repeat. Tick a line once it holds. -->
+<!-- One repeatable check per line. Tick once it holds. -->
 
 - [ ] [When ..., then ...]
 
@@ -22,10 +22,10 @@
 
 ### Approach
 
-[How it gets made. For text or art: structure, style, sources. For code: API, data flow, states, error handling.]
+[How it gets made: structure, style, sources. Code: API, data flow, states, error handling.]
 
 ### Decisions
 
-<!-- Only choices that are hard to undo or had real alternatives. None? Write "None". -->
+<!-- Only choices hard to undo or with real alternatives. None? Write "None". -->
 
 - **[What was chosen].** Why: [reason]. Rejected: [alternative, and why].

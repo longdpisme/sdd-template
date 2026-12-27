@@ -1,11 +1,11 @@
 # Output rules
 
-For every project, with or without code.
+For every project.
 
-- Every acceptance criterion has a check that someone else can repeat: a test, a command, or a place to look and what to see there.
-- Never weaken, skip or delete a check just to pass it. If the goal changed, change the spec first.
-- The same thing has the same name everywhere, in specs and in output.
-- Facts, quotes, images and other work by others name their source, and their license allows the use.
+- Every acceptance criterion has a check others can repeat: a test, a command, or where to look and what to see.
+- Never weaken, skip or delete a check to pass it. Goal changed: change the spec first.
+- One thing, one name, in specs and output.
+- Facts, quotes, images and other work by others: name the source, and the license must allow the use.
 - No keys, tokens, passwords or private data of people in the repo.
 
-Committed a key by mistake? Revoke it right away. Deleting the line is not enough, because git keeps it.
+Committed a key? Revoke it right away. Deleting the line is not enough: git keeps it.

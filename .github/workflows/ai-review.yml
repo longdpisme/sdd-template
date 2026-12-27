@@ -32,27 +32,28 @@ jobs:
           claude_args: --allowedTools "Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*)"
           prompt: |
             Review PR #${{ github.event.pull_request.number }} of ${{ github.repository }}. The
-            code is checked out. Read the PR with `gh pr view` and `gh pr diff`, then AGENTS.md,
+            files are checked out. Read the PR with `gh pr view` and `gh pr diff`, then AGENTS.md,
             .specs/rules/, .specs/foundation.md, the specs the PR names or changes, and every
             other spec in .specs/ that the feature touches.
 
             Report only what you are sure of:
-            - In a spec, Design misses or contradicts Requirements, or the tasks in the PR
-              description miss or go beyond Design. A missing later phase has not started.
+            - In a spec, Solution misses or contradicts Goals, or the plan in the PR
+              description misses or goes beyond Solution. A missing later phase has not
+              started.
             - A spec has a hole: a case, limit or failure that it does not cover and that
-              would change what gets built.
+              would change the output.
             - A decision has a cost or risk that the spec does not mention.
             - A spec contradicts foundation.md or another spec. Name both places.
-            - There is code for a feature before its tasks, or code that does not match the
-              tasks, the design or the acceptance criteria.
-            - A task or criterion is ticked without matching code or test. A ticked phase
-              means that the user approved it. When code is ticked, the tasks are gone on
+            - There is output for a feature before its plan, or output that does not match
+              the plan, the solution or the acceptance criteria.
+            - A task or criterion is ticked without matching output or check. A ticked phase
+              means that the user approved it. When output is ticked, the tasks are gone on
               purpose.
             - The diff breaks a rule in .specs/rules/, or the PR breaks "Pull requests" in
               AGENTS.md.
 
-            Do not report style preferences or old code. Once there is code, end with the
-            list of open boxes.
+            Do not report matters of taste or problems that were there before. Once there is
+            output, end with the list of open boxes.
 
             Post one comment with `gh pr comment --edit-last --create-if-none`, in the
             language .specs/rules/writing.md sets for pull requests. For each finding: file

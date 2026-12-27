@@ -2,8 +2,8 @@
 
 ---
 
-- [ ] [requirements](...)
-- [ ] [design](...)
-- [ ] tasks
+- [ ] [goals](...)
+- [ ] [solution](...)
+- [ ] plan
   - [ ]
-- [ ] code
+- [ ] output

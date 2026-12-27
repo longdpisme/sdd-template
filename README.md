@@ -1,14 +1,21 @@
 # sdd-template
 
-A template for building software with AI, with git as the source of truth. You describe the idea and review pull requests; the AI writes the specs, code and tests. It holds no code, so it works with any language and any AI tool that reads [AGENTS.md](AGENTS.md).
+A template for making things with AI, with git as the source of truth. You describe the idea and review pull requests; the AI writes the specs and makes the output. It fits any project whose product lives in files, with or without code, and any AI tool that reads [AGENTS.md](AGENTS.md).
+
+| Project | A feature | The output | A check |
+| --- | --- | --- | --- |
+| App | A reminder | Code and tests | A test passes |
+| Handbook | A chapter on days off | Markdown pages | A new colleague finds the answer in the text |
+| Comic | An episode | Script and pages | Every scene of the script is on a page |
+| Research | One question | A report with its data | Every number names its source |
 
 ```text
 AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 .specs/
-  foundation.md        what the project is, its stack, shared choices
-  <feat>.md            one file per feature: requirements, then design
+  foundation.md        what the project is, shared choices
+  <feat>.md            one file per feature: goals, then solution
   _template.md         the file to copy for a feature
-  rules/               rules for code and for writing
+  rules/               rules for output, writing and code
 .github/               PR template, AI review, link check
 ```
 
@@ -35,7 +42,7 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 
    The AI asks a few questions and opens a draft PR for the foundation and the first feature.
 
-4. **Take the PR through the phases** in [Build a feature](#build-a-feature), then merge it. Now `main` has a first version that runs.
+4. **Take the PR through the phases** in [Build a feature](#build-a-feature), then merge it. Now `main` has a first version.
 
 ## Build a feature
 
@@ -43,33 +50,33 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 flowchart LR
   subgraph pr["One draft PR, feat/reminder"]
     direction LR
-    r["requirements"] -- "ok requirements" --> d["design"] -- "ok design" --> t["tasks in the PR"] -- "ok tasks" --> c["code, tests"]
+    g["goals"] -- "ok goals" --> s["solution"] -- "ok solution" --> p["plan in the PR"] -- "ok plan" --> o["output"]
   end
-  c -- "you merge" --> main["main"]
+  o -- "you merge" --> main["main"]
 ```
 
-Say "I want ..." and answer the questions. After each phase, comment on what you want changed, or say the words on the arrow and the AI writes the next phase. When the code is done and the checks pass, mark the PR ready and merge it.
+Say "I want ..." and answer the questions. After each phase, comment on what you want changed, or say the words on the arrow and the AI writes the next phase. When the output is done and the checks pass, mark the PR ready and merge it.
 
-Change your mind at any point: the AI fixes that part first, then every part after it, then the code.
+Change your mind at any point: the AI fixes that part first, then every part after it, up to the output.
 
 The PR description shows where the feature stands: a short summary, then one line per phase. A ticked phase is one you approved.
 
-`main` gets spec and code in one commit, so it never holds a spec that was not built. If you drop the idea, close the PR and `main` stays as it was.
+`main` gets spec and output in one commit, so it never holds a spec without its output. If you drop the idea, close the PR and `main` stays as it was.
 
-Bugs and small work take one PR and no spec.
+Mistakes and small work take one PR and no spec.
 
 ## Several repos
 
-Server and web in separate repos? Make each one from this template, and tell the AI which repo leads: the one with the data and the business rules. A feature then takes one PR per repo, and you merge the lead repo first. The rules are in [AGENTS.md#several-repos](AGENTS.md#several-repos).
+Server and web app, or a book and its translation, in separate repos? Make each one from this template, and tell the AI which repo leads: the one that the others build on. A feature then takes one PR per repo, and you merge the lead repo first. The rules are in [AGENTS.md#several-repos](AGENTS.md#several-repos).
 
 ## Example spec
 
-A small feature, `.specs/reminder.md`:
+A small feature of an app, `.specs/reminder.md`. A chapter or an episode has the same sections:
 
 ```markdown
 # Reminder
 
-## Requirements
+## Goals
 
 ### In scope
 
@@ -86,7 +93,7 @@ A small feature, `.specs/reminder.md`:
 - [ ] When the chosen time is in the past, then the form shows an error and saves nothing.
 - [ ] When the note is deleted, then its reminder never fires.
 
-## Design
+## Solution
 
 ### Approach
 
@@ -97,20 +104,20 @@ A `reminders` table with `noteId` and `dueAt`. The page checks for due reminders
 - **Check while the page is open.** Why: no push server to run. Rejected: Web Push, which needs keys and a service worker for a feature nobody has tried yet.
 ```
 
-The description of its PR, once the design is approved:
+The description of its PR, once the solution is approved:
 
 ```markdown
 Set a reminder for a note and get a browser notification.
 
 ---
 
-- [x] [requirements](...)
-- [x] [design](...)
-- [ ] tasks
+- [x] [goals](...)
+- [x] [solution](...)
+- [ ] plan
   - [ ] Add the table, and delete reminders together with their note.
   - [ ] Add the form, with the check for past times.
   - [ ] Show due reminders once.
-- [ ] code
+- [ ] output
 ```
 
 ## Add a rule
@@ -123,12 +130,12 @@ Delete the rules that do not fit your project.
 
 | When | What runs | Uses AI |
 | --- | --- | --- |
-| On a PR, draft or ready | [ai-review.yml](.github/workflows/ai-review.yml): looks for holes, unspoken costs and conflicts between specs, compares code with spec and tasks, and writes one comment | Yes |
-| On a PR and on `main` | [links.yml](.github/workflows/links.yml): finds broken links between the files of the repo | No |
+| On a PR, draft or ready | [ai-review.yml](.github/workflows/ai-review.yml): looks for holes, unspoken costs and conflicts between specs, compares output with spec and plan, and writes one comment | Yes |
+| On a PR and on `main` | [links.yml](.github/workflows/links.yml): finds broken links between the Markdown files of the repo | No |
 
-The AI review never blocks a merge: AI can be wrong, so you decide. It runs on each push, not when only the PR description changes, so it sees new tasks at the next push.
+The AI review never blocks a merge: AI can be wrong, so you decide. It runs on each push, not when only the PR description changes, so it sees a new plan at the next push.
 
-To block a merge on the checks that are always right, open the ruleset for `main` under Settings > Rules > Rulesets, turn on "Require status checks to pass", and pick `links` and the job of the project's own `ci.yml`. Do not pick `review`.
+To block a merge on the checks that are always right, open the ruleset for `main` under Settings > Rules > Rulesets, turn on "Require status checks to pass", and pick `links`, and in a code project the job of its own `ci.yml`. Do not pick `review`.
 
 ### Turn on the AI
 

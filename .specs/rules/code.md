@@ -1,5 +1,7 @@
 # Code rules
 
+For projects with code. [output.md](output.md) holds the rules for every project.
+
 ## Style
 
 - Indent with tabs, 8 wide. Python and Rust use 4 spaces; YAML, JSON and Markdown use 2. The project's formatter gets the same settings.
@@ -17,18 +19,13 @@
 
 ## Tests
 
-- Every acceptance criterion has at least one test.
 - A bug fix comes with a test that catches the bug.
 - Tests check what the user sees, not internals.
-- Never edit, skip or delete a test just to get green. If the requirement changed, change the spec first.
 - No `.only` left in a test.
 - Tests do not depend on the real clock, the real network or the order they run in.
 
 ## Security
 
-- No keys, tokens or passwords in the repo or in logs.
-- No private user content in logs.
+- No keys, tokens, passwords or private user content in logs.
 - Validate data from outside before using it.
 - A new dependency needs a reason in the PR description.
-
-Committed a key by mistake? Revoke it right away. Deleting the line is not enough, because git keeps it.

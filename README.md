@@ -9,7 +9,7 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
   <feat>.md            one file per feature: requirements, then design
   _template.md         the file to copy for a feature
   rules/               rules for code and for writing
-.github/               PR template, AI review, link check, release notes
+.github/               PR template, AI review, link check
 ```
 
 ## Start a new project
@@ -20,7 +20,7 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
    gh repo create my-project --private --clone --template longdpisme/sdd-template
    ```
 
-2. **Set up the repo, before the first merge.** The AI tries the first two for you, but often may not change settings.
+2. **Set up the repo, before the first merge.**
 
    - [ ] Settings > General > Pull Requests: allow only squash merging, with "Pull request title and description" as the default message. The PR description then becomes the commit on `main`.
    - [ ] In the same place: turn on "Automatically delete head branches".
@@ -35,9 +35,7 @@ AGENTS.md              how people and AI work here (CLAUDE.md just imports it)
 
    The AI asks a few questions and opens a draft PR for the foundation and the first feature.
 
-4. **Approve one phase at a time.** Comment on what you want changed. When it is right, say "ok requirements", then "ok design", then "ok tasks".
-
-5. **Merge the PR** when the code is done and the tests pass. Now `main` has a first version that runs.
+4. **Take the PR through the phases** in [Build a feature](#build-a-feature), then merge it. Now `main` has a first version that runs.
 
 ## Build a feature
 
@@ -50,13 +48,7 @@ flowchart LR
   c -- "you merge" --> main["main"]
 ```
 
-| Step | You | The AI |
-| --- | --- | --- |
-| 1 | "I want ...", then answer the questions | Asks what is missing, then opens a draft PR with the requirements |
-| 2 | Comment, or "ok requirements" | Revises it, then adds the design to the same file |
-| 3 | Comment, or "ok design" | Revises it, then adds the tasks to the PR description |
-| 4 | Comment, or "ok tasks" | Revises it, then writes the code and tests |
-| 5 | Mark the PR ready and merge it | |
+Say "I want ..." and answer the questions. After each phase, comment on what you want changed, or say the words on the arrow and the AI writes the next phase. When the code is done and the checks pass, mark the PR ready and merge it.
 
 Change your mind at any point: the AI fixes that part first, then every part after it, then the code.
 
@@ -133,7 +125,6 @@ Delete the rules that do not fit your project.
 | --- | --- | --- |
 | On a PR, draft or ready | [ai-review.yml](.github/workflows/ai-review.yml): looks for holes, unspoken costs and conflicts between specs, compares code with spec and tasks, and writes one comment | Yes |
 | On a PR and on `main` | [links.yml](.github/workflows/links.yml): finds broken links between the files of the repo | No |
-| On a tag like `v1.2.0` | [release-notes.yml](.github/workflows/release-notes.yml): writes a release from the commits since the last tag. Notes you wrote yourself stay | Yes |
 
 The AI review never blocks a merge: AI can be wrong, so you decide. It runs on each push, not when only the PR description changes, so it sees new tasks at the next push.
 
@@ -141,7 +132,7 @@ To block a merge on the checks that are always right, open the ruleset for `main
 
 ### Turn on the AI
 
-Without a secret, `review` shows as skipped, not as passed, and a release gets GitHub's own list of PRs. To turn the AI on:
+Without a secret, `review` shows as skipped, not as passed. To turn the AI on:
 
 1. Run `claude setup-token` on your computer. It needs a Claude plan, and each run counts toward the limits of that plan.
 2. Add the result as `AI_REVIEW_TOKEN` under Settings > Secrets and variables > Actions.

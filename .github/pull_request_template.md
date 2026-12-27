@@ -2,8 +2,8 @@
 
 ---
 
-- [ ] [feature.md#requirements](...)
-- [ ] [feature.md#design](...)
+- [ ] [requirements](...)
+- [ ] [design](...)
 - [ ] tasks
   - [ ]
 - [ ] code

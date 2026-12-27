@@ -75,7 +75,7 @@ When a project is split into repos, such as a server and a web app:
 
 - **One repo leads**, the one with the data and the business rules. Its `foundation.md` holds the scope of the whole project. The `foundation.md` of every other repo links to it. When specs of two repos disagree, the lead repo wins.
 - The spec of a feature has the same file name in every repo that the feature touches. The lead repo holds the business rules and the API. The others link to that spec and add only their own part, such as screens. They do not repeat a rule.
-- A feature takes one draft PR per repo, all on the same branch name, `feat/<feat>`. Each description links the other PRs. Write each phase in the lead repo first. One "ok design" covers all the PRs, unless the user names one.
+- A feature takes one draft PR per repo, all on the same branch name, `feat/<feat>`. The phases in a description list only the spec of its own repo, so nothing is approved twice. One line above the `---` names the other PR: `Merge before <owner>/<repo>#12` in the lead repo, `Merge after <owner>/<repo>#12` in the others. Write each phase in the lead repo first. One "ok design" covers all the PRs, unless the user names one.
 - **The lead repo merges first**, once every PR of the feature is done. So its change must work with what the other repos have on `main`: add first, and remove the old part in a later PR. Then the others point their links at its `main` and merge.
 - Links to another repo are full URLs. The link check does not cover them, so open them yourself before you say that a PR is done.
 
@@ -93,15 +93,15 @@ When a project is split into repos, such as a server and a web app:
 
   ---
 
-  - [x] [reminder.md#requirements](...)
-  - [x] [reminder.md#design](...)
+  - [x] [requirements](...)
+  - [x] [design](...)
   - [x] tasks
     - [x] Add the table, and delete reminders together with their note.
     - [ ] Add the form, with the check for past times.
   - [ ] code
   ```
 
-- Link every file you mention, with its name as the text, as [writing.md](.specs/rules/writing.md) says: `[reminder.md#design](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder.md#design)`. The branch in the link is the one of the PR, because `main` does not have the file yet.
+- In the phases, the text of a link is only the section, because the title already names the feature: `[design](https://github.com/<owner>/<repo>/blob/<branch>/.specs/reminder.md#design)`. If the PR has two specs, such as the first one with `foundation`, each gets its own lines with the file name: `[foundation.md#design](...)`. Link every other file you mention as [writing.md](.specs/rules/writing.md) says. The branch in the link is the one of the PR, because `main` does not have the file yet.
 - PRs into `main` are squash merged, so the title and description become the commit. Before you say that a PR is done, bring them up to date, remove the tasks under `tasks` so that only the four phases stay, and point the links at `main`, because the branch is deleted after the merge.
 
 ## Commands

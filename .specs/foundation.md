@@ -1,8 +1,8 @@
 # Foundation
 
-## Requirements
+## Goals
 
-[What the project is, who it is for, and the problem it solves. One or two sentences.]
+[What it is, who it is for, what problem it solves. One or two sentences.]
 
 ### In scope
 
@@ -20,21 +20,23 @@
 
 ### Acceptance criteria
 
-- [ ] A fresh clone runs with the commands listed in [AGENTS.md](../AGENTS.md).
+<!-- No code? Replace these two. -->
+
+- [ ] A fresh clone runs with the commands listed in [AGENTS.md#commands](../AGENTS.md#commands).
 - [ ] GitHub runs lint, type check, tests and build on every PR.
 
 ### Open questions
 
 - [What is undecided, and what is assumed for now.]
 
-## Design
+## Solution
 
 ### Approach
 
-[The parts of the system, where they run, and where the data lives.]
+[Parts of the product, how they fit together. Code: where they run, where the data lives.]
 
 ### Decisions
 
 <!-- Choices for the whole project. A choice for one feature goes in its own spec. -->
 
-- **[Language, framework, hosting].** Why: [reason]. Rejected: [alternative, and why].
+- **[Format, tools, style, or language, framework and hosting].** Why: [reason]. Rejected: [alternative, and why].

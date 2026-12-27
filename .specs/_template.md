@@ -1,12 +1,12 @@
 # [Feature]
 
-<!-- Copy to .specs/<feat>.md. Leave out Design until the requirements are approved. Keep it short: a few minutes to review. -->
+<!-- Copy to .specs/<feat>.md. No Solution until the goals are approved. Short: a few minutes to review. -->
 
-## Requirements
+## Goals
 
 ### In scope
 
-- [What the user can do, and the limits.]
+- [What people get, and the limits.]
 
 ### Out of scope
 
@@ -14,18 +14,18 @@
 
 ### Acceptance criteria
 
-<!-- One test per line. Tick a line once its test passes. -->
+<!-- One repeatable check per line. Tick once it holds. -->
 
 - [ ] [When ..., then ...]
 
-## Design
+## Solution
 
 ### Approach
 
-[API, data flow, states, error handling.]
+[How it gets made: structure, style, sources. Code: API, data flow, states, error handling.]
 
 ### Decisions
 
-<!-- Only choices that are hard to undo or had real alternatives. None? Write "None". -->
+<!-- Only choices hard to undo or with real alternatives. None? Write "None". -->
 
 - **[What was chosen].** Why: [reason]. Rejected: [alternative, and why].

@@ -5,18 +5,27 @@
 <!-- Set at project start to the language the user writes in. -->
 
 - Specs, README, issues and pull requests: English.
+- Output, when it is text: English.
 - Code comments: English.
-- Always English, whatever the lines above say: names in code, file names, Markdown headers.
-- No emoji in the files of this repo.
+- Always English: names in code, file names, Markdown headers in `.specs/`.
+
+## Style
+
+- Specs, rules, pull requests and AI prompts in caveman style: drop filler, one idea per sentence.
+- Keep every condition, number and exception. A spec without them gives wrong output.
+- Three or more items: use a list.
+- No emoji.
 
 ## Markdown
 
 - One `#` header per file. Never skip a header level.
-- Mark blanks to fill in with `[...]`. In a sample path inside backticks use `<...>`, as in `.specs/<feat>.md`.
-- Tasks and acceptance criteria are `- [ ]` checklists.
-- Link every file or folder you mention that exists. The text is its name with the extension: `[reminder.md](reminder.md)`, not `[the reminder spec](reminder.md)`. To point at a section of another file, add its anchor to both: `[reminder.md#design](reminder.md#design)`. For a section of the same file, the text is the name of the section: `[Design](#design)`. The phases in a PR description are shorter, see [AGENTS.md#pull-requests](../../AGENTS.md#pull-requests). When two files share a name, put the folder in front.
-- Backticks are for files that do not exist, sample paths, commands and names in code.
+- Blanks to fill in: `[...]`. In sample paths inside backticks: `<...>`, like `.specs/<feat>.md`.
+- Tasks and acceptance criteria: `- [ ]` checklists.
+- Link every file or folder you mention that exists. Text by target:
+  - File: name with extension, `[reminder.md](reminder.md)`, not `[the reminder spec](reminder.md)`. Two files share a name: put the folder in front.
+  - Section of another file: `[reminder.md#solution](reminder.md#solution)`.
+  - Section of the same file: its name, `[Solution](#solution)`.
+  - Phases in a PR description: see [AGENTS.md#pull-requests](../../AGENTS.md#pull-requests).
+- Backticks: files that do not exist, sample paths, commands, names in code.
 - Every code block names its language.
-- Draw flows, states and data models as `mermaid` code blocks, not ASCII art. Folder trees stay `text`.
-- Terse: drop filler, one idea per sentence. Keep every condition, number and exception, because a spec that leaves them out gets built wrong.
-- Use a list for three or more items.
+- Flows, states, data models: `mermaid` code blocks, not ASCII art. Folder trees: `text`.

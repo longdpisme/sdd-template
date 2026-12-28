@@ -140,8 +140,8 @@ Block merges on checks that are always right: ruleset for `main`, "Require statu
 
 Without a secret, `review` shows as skipped, not as passed.
 
-1. Run `claude setup-token` on your computer. Needs a Claude plan; each run counts toward its limits.
-2. Settings > Secrets and variables > Actions: add the result as `AI_REVIEW_TOKEN`.
+1. Create an API key in the [Claude Console](https://platform.claude.com/settings/keys). Needs prepaid credit; each run is billed to it.
+2. Settings > Secrets and variables > Actions: add the key as `AI_REVIEW_TOKEN`.
 
 PRs from forks are skipped. Large PRs and frequent pushes cost more. Private repos also use GitHub Actions minutes. Turn off: delete the secret.
 
